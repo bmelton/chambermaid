@@ -1,0 +1,18 @@
+partdown 2
+part "Controller board" {
+  bought
+  designation "Seeed Studio XIAO ESP32C3 on a 30 x 70 mm perfboard"
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 12 g
+  color "#2f7d4f"
+  // rough: the parts stand in for the real ones.
+  sketch board_plan on yz { outline = rect(30, 70, center: [15, 35]) }
+  perfboard = extrude(board_plan, 1.6)
+  sketch xiao_plan on yz(1.6) { outline = rect(17.8, 21, center: [15, 11], corner: 1.5) }
+  xiao = extrude(xiao_plan, 2.4)
+  sketch usb_plan on yz(3) { outline = rect(9, 7.4, center: [15, 4], corner: 0.5) }
+  usb = extrude(usb_plan, 4.2)
+  sketch header_plan on yz(1.6) { outline = rect(10.2, 2.6, center: [9, 60]) + rect(7.7, 2.6, center: [22, 60]) + rect(5, 4, center: [15, 45]) }
+  headers = extrude(header_plan, 8)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

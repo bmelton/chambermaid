@@ -1,0 +1,57 @@
+partdown 2
+part "Riser quarter with slots" {
+  use ring = part("riser.part")
+  material "PETG"
+  color "#e9e2d2"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "ASA"
+  param rear: count = 0 in 0..1 "Rear quarter"
+  param slide_gap: length = 0.2 in 0.1..0.35 "Slack in the slide-in joints"
+
+  let sx = 1 - 2 * rear
+  let sy = 2 * rear - 1
+  let half_w = ring.width / 2
+  let half_d = ring.depth / 2
+  let tall = ring.height
+  let g = slide_gap
+  // u runs along the wall away from the seam, and v inward from the outer face
+  let end_pt = formula(u, v, is: [sx * u, sy * (half_d - v)])
+  let side_pt = formula(u, v, is: [sx * (half_w - v), sy * u - sy * ring.stagger])
+  let both = formula(a, b, c, d, is: polygon([end_pt(a, c), end_pt(b, c), end_pt(b, d), end_pt(a, d)]) + polygon([side_pt(a, c), side_pt(b, c), side_pt(b, d), side_pt(a, d)]))
+  // The T shape in plan, grown outward by e
+  let end_tee = formula(e, is: polygon([end_pt(-1, 3.4 - e), end_pt(3 - e, 3.4 - e), end_pt(3.6 - e, 2.4 - e), end_pt(8 + e, 2.4 - e), end_pt(8 + e, 7 + e), end_pt(3.6 - e, 7 + e), end_pt(3 - e, 6 + e), end_pt(-1, 6 + e)]))
+  let side_tee = formula(e, is: polygon([side_pt(-1, 3.4 - e), side_pt(3 - e, 3.4 - e), side_pt(3.6 - e, 2.4 - e), side_pt(8 + e, 2.4 - e), side_pt(8 + e, 7 + e), side_pt(3.6 - e, 7 + e), side_pt(3 - e, 6 + e), side_pt(-1, 6 + e)]))
+
+  whole = import(ring)
+  // why: the side seams are staggered so that every quarter, with its arms, fits a 270 mm bed
+  half_x = split(by: yz, half: 1 - rear)
+  half_y = split(by: xz(sy * ring.stagger), half: 1 - rear)
+
+  // Slots open at the bottom, so this quarter drops down over the tongues
+  sketch slot_plan on xy(tall - 4) {
+    outline = end_tee(g) + side_tee(g)
+  }
+  slot_cut = cut(slot_plan, depth: tall)
+  slot_lead = chamfer(edges(whole.bottom, slot_cut.walls), 0.5)
+
+  // The end faces stay just clear, so the tongues set the fit and not the seams
+  sketch seam_plan on xy(tall + 1) { outline = both(-5, slide_gap, -1, 14) }
+  seam = cut(seam_plan, depth: tall + 2)
+
+  // Room for the springy arm, and the ledge that its catch clicks over
+  sketch arm_room_plan on xy(14.4) { outline = both(-1, 23, 8.9, 13) }
+  arm_room = cut(arm_room_plan, depth: 20)
+  // Its ceiling slopes at 45 degrees, so it prints without supports
+  sketch end_room_low on xy(14.4) { outline = polygon([end_pt(-1, 8.9), end_pt(23, 8.9), end_pt(23, 13), end_pt(-1, 13)]) }
+  sketch end_room_high on xy(17.4) { outline = polygon([end_pt(-1, 11.9), end_pt(23, 11.9), end_pt(23, 13), end_pt(-1, 13)]) }
+  end_ceiling = cut(loft: [end_room_low, end_room_high])
+  sketch side_room_low on xy(14.4) { outline = polygon([side_pt(-1, 8.9), side_pt(23, 8.9), side_pt(23, 13), side_pt(-1, 13)]) }
+  sketch side_room_high on xy(17.4) { outline = polygon([side_pt(-1, 11.9), side_pt(23, 11.9), side_pt(23, 13), side_pt(-1, 13)]) }
+  side_ceiling = cut(loft: [side_room_low, side_room_high])
+  sketch notch_plan on xy(13.6) { outline = both(9.7, 14.4, 6.6, 9.1) }
+  notch = cut(notch_plan, depth: 9.4)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame peg_seat = place(origin: [sx * (half_w - ring.peg_side), [ring.peg_front - half_d, half_d - ring.peg_rear][rear], 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [sx * half_w / 2, sy * half_d / 2, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

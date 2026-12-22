@@ -1,0 +1,26 @@
+partdown 2
+part "Joint test, slot" {
+  param gap: length = 0.2 in 0.1..0.35 "Slack"
+  param dots: count = 2 in 1..3 "Dots on top"
+
+
+  // A short piece of the real joint, cut from the riser itself so that the test and the riser can't differ
+  use quarter = part("riser_socket.part", rear: 0, slide_gap: gap)
+  use ring = part("riser.part")
+  material "PETG"
+  color "#e9e2d2"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "ASA"
+  let front = -ring.depth / 2
+  whole = import(quarter)
+  sketch rest_plan on xy(ring.height + 1) {
+    outline = rect(900, 900) - rect(24, 20, center: [12.0, front + 9])
+  }
+  rest = cut(rest_plan, depth: ring.height + 2)
+  // One dot is the tightest slot and three the loosest
+  sketch dot_plan on xy(ring.height) { outline = circle(d: 4, center: [8, front + 5.5]) + circle(d: 4, center: [[8, 14, 14][dots - 1], front + 5.5]) + circle(d: 4, center: [2 + 6 * dots, front + 5.5]) }
+  marks = cut(dot_plan, depth: 0.8)
+
+  frame base = place(origin: [0, front, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [12.0, front + 5.5, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

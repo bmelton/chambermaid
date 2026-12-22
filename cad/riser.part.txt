@@ -1,0 +1,117 @@
+partdown 2
+part "Riser sizes, Snapmaker U1" {
+  // The whole ring, with every size that depends on the printer. The four printed quarters are cut from it.
+  material "PETG"
+  color "#e9e2d2"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "ASA"
+
+  // rough: width, depth, corner and peg places come from a published U1 top hat, not from this printer. Measure before printing.
+  param width: length = 413 in 250..600 "Printer width"
+  param depth: length = 507 in 250..600 "Printer depth"
+  param corner_r: length = 36 in 5..60 "Corner radius"
+  param height: length = 60 in 60..120 "Riser height"
+  param peg_side: length = 22.35 in 12..60 "Peg to side edge"
+  param peg_front: length = 21.25 in 12..60 "Peg to front edge"
+  param peg_rear: length = 31.25 in 12..60 "Peg to rear edge"
+  param peg_d: length = 15.6 in 6..30 "Peg hole"
+  param wall: length = 3 in 2.4..5 "Wall"
+  param rim: length = 11 in 10.5..14 "Rim the lid sits on"
+  param unit_x: length = 84 in 80..100 "Fan unit position"
+
+  param stagger: length = 14 in 0..16 "Side seam offset"
+
+  let pad = 3
+  let back = depth / 2
+  let seat = rim - wall
+  let ring_shape = formula(inset, is: rect(width - 2 * inset, depth - 2 * inset, corner: corner_r - inset))
+  let pegs = [[-width / 2 + peg_side, -back + peg_front], [width / 2 - peg_side, -back + peg_front], [-width / 2 + peg_side, back - peg_rear], [width / 2 - peg_side, back - peg_rear]]
+
+  sketch plan on xy { outline = ring_shape(0) }
+  block = extrude(plan, height)
+
+  // The opening that the printer's cables pass through
+  sketch opening_plan on xy(height) { outline = ring_shape(rim) }
+  opening = cut(opening_plan)
+
+  // Thin the wall between the two rims, with 45 degree slopes that print without supports
+  sketch slope_a on xy(3) { outline = ring_shape(rim) }
+  sketch slope_b on xy(3 + seat) { outline = ring_shape(wall) }
+  sketch slope_c on xy(height - 3 - seat) { outline = ring_shape(wall) }
+  sketch slope_d on xy(height - 3) { outline = ring_shape(rim) }
+  low_slope = cut(loft: [slope_a, slope_b])
+  middle = cut(slope_c, depth: height - 6 - 2 * seat)
+  high_slope = cut(loft: [slope_c, slope_d])
+
+  // Solid corners carry the pegs below and the lid's pegs above
+  sketch corner_plan on xy {
+    front_pair = mirror(polygon([[-width / 2, -back], [-width / 2 + 33, -back], [-width / 2 + 33, -back + 24], [-width / 2 + 24, -back + 33], [-width / 2, -back + 33]]), across: y) + polygon([[-width / 2, -back], [-width / 2 + 33, -back], [-width / 2 + 33, -back + 24], [-width / 2 + 24, -back + 33], [-width / 2, -back + 33]])
+    rear_pair = mirror(polygon([[-width / 2, back], [-width / 2 + 33, back], [-width / 2 + 33, back - 34], [-width / 2 + 24, back - 43], [-width / 2, back - 43]]), across: y) + polygon([[-width / 2, back], [-width / 2 + 33, back], [-width / 2 + 33, back - 34], [-width / 2 + 24, back - 43], [-width / 2, back - 43]])
+    outline = (front_pair + rear_pair) & ring_shape(0)
+  }
+  corners = extrude(corner_plan, height)
+
+  // Solid blocks beside each seam make room for the slide-in joints
+  sketch seam_plan on xy {
+    // Each block reaches 22 mm into the quarter with tongues and 17 mm into the one with slots
+    ends = rect(39, 60, center: [-2.5, -back]) + rect(39, 60, center: [2.5, back])
+    sides = rect(60, 39, center: [-width / 2, -stagger - 2.5]) + rect(60, 39, center: [width / 2, stagger + 2.5])
+    outline = (ends + sides) & (ring_shape(0) - ring_shape(rim))
+  }
+  seam_blocks = extrude(seam_plan, height)
+
+  // The standard mounting face: every printer's riser has this same pad
+  sketch pad_plan on xy { outline = rect(150, pad + wall, center: [unit_x, back + (pad - wall) / 2]) }
+  mounting_pad = extrude(pad_plan, height)
+
+  // Hot air leaves here. The two bars keep the bridges short.
+  sketch port_plan on xz(rim + 1 - back) {
+    outline = repeat(rect(31, 36, corner: 2), at: [[unit_x - 42.5, 30], [unit_x + 26.2, 30]]) + rect(31, 31, center: [unit_x - 8, 32.5], corner: 2)
+  }
+  port = cut(port_plan, depth: pad + rim + 2)
+
+  // The probe pokes through into the chamber
+  frame pad_face = place(origin: [0, back + pad, 0], z: [0, 1, 0], x: [1, 0, 0])
+  probe_hole = hole(pad_face, at: [unit_x + 62, -30], d: 9, depth: 12)
+  // why: open at the top, so the box can slide off with its probe still in place
+  sketch probe_slot_plan on xy(height + 1) { outline = rect(9, pad + rim + 2, center: [unit_x + 62, back + (pad - rim) / 2]) }
+  probe_slot = cut(probe_slot_plan, depth: height - 29)
+
+  // Two rails that the box slides down onto. They are the same on every printer's riser.
+  let face = back + pad
+  let rail_shape = formula(x, e, is: polygon([[x - 2.2 - e, face - 0.5], [x + 2.2 + e, face - 0.5], [x + 2.2 + e, face + 2], [x + 4 + e, face + 3.8], [x + 4 + e, face + 5.2 + e], [x - 4 - e, face + 5.2 + e], [x - 4 - e, face + 3.8], [x - 2.2 - e, face + 2]]))
+  let rail_a = unit_x - 65
+  let rail_b = unit_x + 48.5
+  sketch rail_plan on xy(0.4) { outline = rail_shape(rail_a, 0) + rail_shape(rail_b, 0) }
+  rails = extrude(rail_plan, 50.8)
+  // Tapered ends: room for a spread first layer below, and an easy start above
+  sketch foot_a0 on xy { outline = rail_shape(rail_a, -0.3) }
+  sketch foot_a1 on xy(0.4) { outline = rail_shape(rail_a, 0) }
+  foot_a = loft([foot_a0, foot_a1])
+  sketch foot_b0 on xy { outline = rail_shape(rail_b, -0.3) }
+  sketch foot_b1 on xy(0.4) { outline = rail_shape(rail_b, 0) }
+  foot_b = loft([foot_b0, foot_b1])
+  sketch lead_a0 on xy(51.2) { outline = rail_shape(rail_a, 0) }
+  sketch lead_a1 on xy(52) { outline = rail_shape(rail_a, -0.6) }
+  lead_a = loft([lead_a0, lead_a1])
+  sketch lead_b0 on xy(51.2) { outline = rail_shape(rail_b, 0) }
+  sketch lead_b1 on xy(52) { outline = rail_shape(rail_b, -0.6) }
+  lead_b = loft([lead_b0, lead_b1])
+
+  // A springy arm inside the riser pokes its catch out through the wall, into the box
+  sketch box_arm_room_plan on xy(14) { outline = rect(39, 5, center: [unit_x - 14.5, back - 10.9]) }
+  box_arm_room = cut(box_arm_room_plan, depth: 20)
+  // why: wider on one side, because the catch swings that way as the arm bends. The low top keeps the catch from tilting under load.
+  sketch catch_window_plan on xy(11.5) { outline = rect(9.1, pad + 11, center: [unit_x - 7.05, back + pad - 4.5]) }
+  catch_window = cut(catch_window_plan, depth: 20)
+  sketch box_arm_plan on xy { outline = rect(42, 1.6, center: [unit_x - 19, back - 10]) + rect(10, 8, center: [unit_x - 39, back - 7]) }
+  box_arm = extrude(box_arm_plan, 12)
+  // why: the flat underside carries the riser's weight when everything is lifted by the box
+  sketch box_catch_plan on yz(unit_x - 11) { outline = polygon([[back - 9.5, 0], [face - 0.3, 0], [face - 0.3, 4.5], [face + 2, 4.5], [face + 2, 8.7], [face - 0.3, 11], [back - 9.5, 11]]) }
+  box_catch = extrude(box_catch_plan, 6)
+
+  lower_pegs = hole(block.bottom, at: [[pegs[0][0], 0 - pegs[0][1]], [pegs[1][0], 0 - pegs[1][1]], [pegs[2][0], 0 - pegs[2][1]], [pegs[3][0], 0 - pegs[3][1]]], d: peg_d, depth: 5)
+  upper_pegs = hole(block.top, at: pegs, d: peg_d, depth: 5)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

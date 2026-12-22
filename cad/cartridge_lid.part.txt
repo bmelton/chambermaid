@@ -1,0 +1,22 @@
+partdown 2
+part "Cartridge lid" {
+  use tray = part("cartridge.part")
+  material "PETG"
+  color "#d9683a"
+  made by print(walls: 2, infill: 20)
+  or made by print(walls: 2, infill: 20), material "ASA"
+  let half = tray.size / 2
+  let shape = formula(h, s, is: polygon([[h, s - h], [s - h, h], [h - s, h], [-h, s - h], [-h, h - s], [h - s, -h], [s - h, -h], [h, h - s]]))
+  sketch outside on xy { outline = shape(half, tray.slant) }
+  plate = extrude(outside, 2)
+  sketch slots on plate.top {
+    row_set = repeat(rect(tray.cell - 3, tray.gap), at: grid(center: [0, 0], count: [1, 10], step: [1, tray.gap + 1.8]))
+    lines = repeat(row_set, at: grid(center: [0, 0], count: [3, 3], step: [tray.step, tray.step]))
+    posts = repeat(circle(d: 8), at: grid(center: [0, 0], count: [2, 2], step: [tray.step, tray.step]))
+    outline = (lines & shape(half - 4, tray.slant - 5.6)) - posts
+  }
+  lid_slots = cut(slots)
+  screws = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [tray.step, tray.step]), d: 3.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

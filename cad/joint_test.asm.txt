@@ -1,0 +1,12 @@
+partdown 2
+assembly "Joint test" {
+  // Print these four pieces before the riser, to find the slack that suits the printer and filament
+  use tongue = part("joint_test_tongue.part")
+  use slot_1 = part("joint_test_slot.part", gap: 0.15, dots: 1)
+  use slot_2 = part("joint_test_slot.part", gap: 0.2, dots: 2)
+  use slot_3 = part("joint_test_slot.part", gap: 0.25, dots: 3)
+  joint a = fixed(world, tongue.base, same_way: true)
+  joint b = fixed(tongue.base, slot_2.base, same_way: true)
+  joint c = fixed(tongue.aside_1, slot_1.base, same_way: true)
+  joint d = fixed(tongue.aside_3, slot_3.base, same_way: true)
+}

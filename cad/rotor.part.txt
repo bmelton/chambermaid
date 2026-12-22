@@ -1,0 +1,12 @@
+partdown 2
+part "Fan rotor" {
+  bought
+  designation ""
+  material "PBT" (density: 0.00131 g/mm3)
+  mass 60 g
+  color "#6b4632"
+  // rough: blade shapes stand in for the real ones.
+  sketch hub_plan on xy { outline = circle(d: 40) + spin(stroke([18, 0], arc([54, 0], radius: 40, way: cw), width: 9), count: 7) }
+  rotor = extrude(hub_plan, 16)
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

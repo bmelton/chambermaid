@@ -1,0 +1,18 @@
+partdown 2
+part "Box test, rail" {
+  // A piece of the real riser, with both rails and the catch
+  use ring = part("riser.part")
+  material "PETG"
+  color "#e9e2d2"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "ASA"
+
+  let back = ring.depth / 2
+  let mid = ring.unit_x - 8.5
+  whole = import(ring)
+  sketch rest_plan on xy(ring.height + 1) { outline = rect(900, 900) - rect(137, 40, center: [mid, back + 5]) }
+  rest = cut(rest_plan, depth: ring.height + 2)
+
+  frame seat = place(origin: [ring.unit_x, back + ring.pad, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [mid, back, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

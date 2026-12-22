@@ -1,0 +1,231 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and mount it",
+ "show": "build",
+ "format": "2.118",
+ "before": [
+  {
+   "title": "Measure your printer",
+   "note": "Measure the top edge's width and depth, and the distance from each edge to the middle of the round corner recesses. If they differ from 413 mm, 507 mm and the peg distances in the riser's sizes, change those before printing."
+  },
+  {
+   "title": "Print one peg first",
+   "note": "It should drop into the printer's corner recess with a little play. Lift out any rubber cap first. Resize the peg if it binds."
+  },
+  {
+   "title": "Print the joint test",
+   "note": "Print the tongue and three slots from the joint test files. The dots mean 0.15, 0.20 and 0.25 mm of slack. Pick the tightest slot that you can press on by hand, then set that slack on the two riser quarters with slots. They use 0.20 mm now. Then print the box joint test, a rail and a slot, and check that they slide together and click."
+  }
+ ],
+ "buy": [
+  {
+   "name": "M3 heat-set inserts, 5 mm long",
+   "note": "In the box's rear edge",
+   "count": 6
+  },
+  {
+   "name": "M3 x 8 mm button head screws",
+   "note": "Close the cartridge",
+   "count": 4
+  },
+  {
+   "name": "Activated carbon pellets, 4 mm",
+   "note": "About 330 mL. Rinse off the dust and dry them.",
+   "count": 1
+  },
+  {
+   "name": "Foam tape, 5 mm wide, 3 mm thick",
+   "note": "About 600 mm",
+   "count": 1
+  },
+  {
+   "name": "4.7 kΩ resistor",
+   "note": "Often supplied with the probe",
+   "count": 1
+  },
+  {
+   "name": "1 kΩ resistor",
+   "count": 1
+  },
+  {
+   "name": "4-pin and 3-pin 2.54 mm headers",
+   "count": 1
+  },
+  {
+   "name": "Small cable tie",
+   "count": 2
+  },
+  {
+   "name": "USB-A to USB-C cable",
+   "note": "One with an inline switch saves unplugging it for ABS",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Soldering iron",
+  "2 mm and 2.5 mm hex keys",
+  "Small screwdriver"
+ ],
+ "making": [],
+ "steps": [
+  {
+   "title": "Slide the riser together",
+   "note": "Stand the front left and rear right quarters on a flat table. Lower the other two over their tongues, and press down over each seam until the arms click. To take it apart, pull each arm's free end inward while you lift that quarter.",
+   "moves": [
+    {
+     "add": "front_right",
+     "on": "front_left",
+     "from": "+z"
+    },
+    {
+     "add": "rear_right",
+     "on": "front_right",
+     "from": "-z"
+    },
+    {
+     "add": "rear_left",
+     "on": "front_left",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the pegs under the corners",
+   "note": "A drop of glue holds them in the riser.",
+   "moves": [
+    {
+     "add": "peg_a",
+     "on": "front_left",
+     "from": "-z"
+    },
+    {
+     "add": "peg_b",
+     "on": "front_right",
+     "from": "-z"
+    },
+    {
+     "add": "peg_c",
+     "on": "rear_left",
+     "from": "-z"
+    },
+    {
+     "add": "peg_d",
+     "on": "rear_right",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Melt in the six inserts",
+   "note": "They go in the box's rear edge. Keep each one flush.",
+   "show": [
+    "housing"
+   ]
+  },
+  {
+   "title": "Solder the controller board",
+   "note": "Fan: black to GND, yellow to 5V, green to D3, blue through 1 kΩ to D1. Probe: red to 3V3, black to GND, data to D2, with 4.7 kΩ between data and 3V3. Load the program and test it before going on.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Slide the board into its grooves",
+   "note": "The USB socket faces the opening underneath. A dab of hot glue keeps it there.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "housing",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the probe",
+   "note": "Push the steel tip through the collar until it shows inside the riser. Tighten a cable tie round the collar. Take the cable through the round hole to the board, and seal that hole with hot glue.",
+   "moves": [
+    {
+     "add": "probe",
+     "on": "housing",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fill and close the cartridge",
+   "note": "Tap it as you fill, so each cell is packed level. Close it with four M3 x 8 screws, which cut their own thread.",
+   "moves": [
+    {
+     "add": "cartridge",
+     "on": "housing",
+     "from": "+y"
+    },
+    {
+     "add": "cartridge_lid",
+     "on": "cartridge",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Seal the cartridge",
+   "note": "Run foam tape round the ledge in the housing, then press the cartridge onto it.",
+   "show": [
+    "cartridge"
+   ]
+  },
+  {
+   "title": "Screw the fan to the back",
+   "note": "Use the screws that came with the fan. The arrow on its frame should point out through the guard. Plug it into the board through the notch.",
+   "moves": [
+    {
+     "add": "fan",
+     "on": "cartridge_lid",
+     "from": "+y"
+    },
+    {
+     "add": "rotor",
+     "on": "fan",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Close the back",
+   "note": "Six M3 x 8 screws. The four posts press the cartridge onto its foam.",
+   "moves": [
+    {
+     "add": "back",
+     "on": "housing",
+     "from": "+y"
+    },
+    {
+     "add": "screws",
+     "on": "back",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide the box onto the riser",
+   "note": "Lower the box so that its two slots run down over the riser's rails, and press until it clicks. The probe drops into the notch beside them. To take the box off, pull the arm inside the riser inward and lift the box.",
+   "moves": [
+    {
+     "add": "housing",
+     "on": "rear_right",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Set it on the printer",
+   "note": "Drop the pegs into the corner recesses, put your top hat on the riser, and check that no cable or tube is pinched at the full reach of every toolhead. Leave at least 80 mm behind the guard."
+  }
+ ],
+ "flexible": [
+  "front_left",
+  "rear_right",
+  "rotor"
+ ]
+}
