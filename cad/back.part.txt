@@ -1,34 +1,34 @@
-partdown 2
+partdown 3
 part "Back with fan guard" {
   material "PETG"
   color "#1f8280"
   made by print(walls: 3, infill: 20)
   or made by print(walls: 3, infill: 20), material "ASA"
-  param thick: length = 3 in 2.4..5 "Thickness"
-  param post: length = 32.5 in 20..60 "Posts that hold the cartridge"
-  let tall = 158
+  param thick: length = 3 mm in 2.4..5 mm "Thickness"
+  param post: length = 32.5 mm in 20..60 mm "Posts that hold the cartridge"
+  let tall = 158 mm
   let mid = tall / 2
 
   // Drawn face down, as it prints: z runs from the outside in
-  sketch outside on xy { outline = rect(201, tall, center: [21.5, mid], corner: 10) }
+  sketch outside on xy { outline = rect(201 mm, tall, center: [21.5 mm, mid], corner: 10 mm) }
   plate = extrude(outside, thick)
-  soft_rim = chamfer(edges(plate.bottom, plate.sides), 0.8)
+  soft_rim = chamfer(edges(plate.bottom, plate.sides), 0.8 mm)
 
   // why: slots stay under 8 mm so that fingertips are kept off the blades
-  sketch guard_plan on xy(thick + 1) {
-    rings = (circle(d: 114, center: [0, mid]) - circle(d: 100, center: [0, mid])) + (circle(d: 95, center: [0, mid]) - circle(d: 81, center: [0, mid])) + (circle(d: 76, center: [0, mid]) - circle(d: 62, center: [0, mid])) + (circle(d: 57, center: [0, mid]) - circle(d: 43, center: [0, mid]))
-    spokes = move(spin(stroke([18, 0], arc([59, 0], radius: 45, way: ccw), width: 3), count: 6), by: [0, mid])
+  sketch guard_plan on xy(thick + 1 mm) {
+    rings = (circle(d: 114 mm, center: [0, mid]) - circle(d: 100 mm, center: [0, mid])) + (circle(d: 95 mm, center: [0, mid]) - circle(d: 81 mm, center: [0, mid])) + (circle(d: 76 mm, center: [0, mid]) - circle(d: 62 mm, center: [0, mid])) + (circle(d: 57 mm, center: [0, mid]) - circle(d: 43 mm, center: [0, mid]))
+    spokes = move(spin(stroke([18 mm, 0], arc([59 mm, 0], radius: 45 mm, way: ccw), width: 3 mm), count: 6), by: [0, mid])
     outline = rings - spokes
   }
-  guard = cut(guard_plan, depth: thick + 2)
+  guard = cut(guard_plan, depth: thick + 2 mm)
 
-  screws = hole(plate.bottom, at: [[-71.4, -7.6], [71.4, -7.6], [-71.4, 7.6 - tall], [71.4, 7.6 - tall], [114.4, -7.6], [114.4, 7.6 - tall]], d: 3.4)
-  fan_screws = hole(plate.bottom, at: grid(center: [0, -mid], count: [2, 2], step: [105, 105]), d: 4.6)
+  screws = hole(plate.bottom, at: [[-71.4 mm, -7.6 mm], [71.4 mm, -7.6 mm], [-71.4 mm, 7.6 mm - tall], [71.4 mm, 7.6 mm - tall], [114.4 mm, -7.6 mm], [114.4 mm, 7.6 mm - tall]], d: 3.4 mm)
+  fan_screws = hole(plate.bottom, at: grid(center: [0, -mid], count: [2, 2], step: [105 mm, 105 mm]), d: 4.6 mm)
 
-  sketch post_plan on plate.top { outline = rect(7, 18, center: [-70, mid]) + rect(7, 18, center: [70, mid]) + rect(18, 7, center: [0, mid - 70]) + rect(18, 7, center: [0, mid + 70]) }
+  sketch post_plan on plate.top { outline = rect(7 mm, 18 mm, center: [-70 mm, mid]) + rect(7 mm, 18 mm, center: [70 mm, mid]) + rect(18 mm, 7 mm, center: [0, mid - 70 mm]) + rect(18 mm, 7 mm, center: [0, mid + 70 mm]) }
   posts = extrude(post_plan, post)
 
   frame screw_seats = axis(screws, at: plate.bottom)
   frame seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(plate.bottom, at: [21.5, -mid])
+  frame print_bed = place(plate.bottom, at: [21.5 mm, -mid])
 }

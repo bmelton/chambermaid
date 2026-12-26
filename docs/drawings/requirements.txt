@@ -1,0 +1,8 @@
+cairosvg
+lxml
+networkx
+numpy
+pypdf
+scipy
+shapely>=2
+trimesh

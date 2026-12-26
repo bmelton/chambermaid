@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Temperature probe" {
   bought
   designation "DS18B20 waterproof probe, 6 mm steel tip, 3-wire"
   material "304 stainless"
   mass 20 g
   color "#b9bec4"
-  param length: length = 30 in 25..60 "Steel tip length"
-  sketch plan on xy { outline = circle(d: 6) }
+  param length: length = 30 mm in 25..60 mm "Steel tip length"
+  sketch plan on xy { outline = circle(d: 6 mm) }
   tip = extrude(plan, length)
-  nose = fillet(edges(tip.end, tip.sides), 2)
-  sketch cable_plan on tip.start { outline = circle(d: 4) }
-  cable = extrude(cable_plan, 6)
+  nose = fillet(edges(tip.end, tip.sides), 2 mm)
+  sketch cable_plan on tip.start { outline = circle(d: 4 mm) }
+  cable = extrude(cable_plan, 6 mm)
   frame tail = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

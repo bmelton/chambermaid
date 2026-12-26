@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="297mm" height="210mm" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif"><title>wiring</title>
+<rect width="297" height="210" fill="#fff"/>
+<rect x="6" y="6" width="285" height="198" fill="none" stroke="#16202a" stroke-width="0.4"/>
+<path d="M6 190H291M200 190V204M262 190V204" stroke="#16202a" stroke-width="0.3"/>
+<rect x="14" y="18" width="50" height="52" rx="2" fill="#f5f7f9" stroke="#16202a" stroke-width="0.4"/>
+<text x="39.00" y="24.00" font-size="3.2" fill="#16202a" text-anchor="middle" font-weight="bold">Fan, 5 V PWM</text>
+<rect x="122" y="18" width="56" height="84" rx="2" fill="#f5f7f9" stroke="#16202a" stroke-width="0.4"/>
+<text x="150.00" y="24.00" font-size="3.2" fill="#16202a" text-anchor="middle" font-weight="bold">Controller board</text>
+<rect x="236" y="48" width="46" height="44" rx="2" fill="#f5f7f9" stroke="#16202a" stroke-width="0.4"/>
+<text x="259.00" y="54.00" font-size="3.2" fill="#16202a" text-anchor="middle" font-weight="bold">DS18B20 probe</text>
+<path d="M64.00 32.00L122.00 32.00" fill="none" stroke="#16202a" stroke-width="0.6"/>
+<circle cx="64" cy="32" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="61.40" y="33.00" font-size="2.8" fill="#16202a" text-anchor="end">1  ground, black</text>
+<circle cx="122" cy="32" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="124.60" y="33.00" font-size="2.8" fill="#16202a" text-anchor="start">GND</text>
+<path d="M64.00 41.00L122.00 41.00" fill="none" stroke="#b58900" stroke-width="0.6"/>
+<circle cx="64" cy="41" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="61.40" y="42.00" font-size="2.8" fill="#16202a" text-anchor="end">2  power, yellow</text>
+<circle cx="122" cy="41" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="124.60" y="42.00" font-size="2.8" fill="#16202a" text-anchor="start">5V</text>
+<path d="M64.00 50.00L122.00 50.00" fill="none" stroke="#2e7d32" stroke-width="0.6"/>
+<circle cx="64" cy="50" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="61.40" y="51.00" font-size="2.8" fill="#16202a" text-anchor="end">3  speed, green</text>
+<circle cx="122" cy="50" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="124.60" y="51.00" font-size="2.8" fill="#16202a" text-anchor="start">FAN TACH</text>
+<path d="M64.00 59.00L122.00 59.00" fill="none" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="64" cy="59" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="61.40" y="60.00" font-size="2.8" fill="#16202a" text-anchor="end">4  PWM, blue</text>
+<circle cx="122" cy="59" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="124.60" y="60.00" font-size="2.8" fill="#16202a" text-anchor="start">FAN PWM</text>
+<rect x="88.5" y="57.5" width="9" height="3" fill="#fff" stroke="#16202a" stroke-width="0.4"/>
+<text x="93.00" y="56.00" font-size="2.8" fill="#16202a" text-anchor="middle">1 kΩ</text>
+<path d="M178.00 60.00L236.00 60.00" fill="none" stroke="#c62828" stroke-width="0.6"/>
+<circle cx="236" cy="60" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="238.60" y="61.00" font-size="2.8" fill="#16202a" text-anchor="start">red</text>
+<circle cx="178" cy="60" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="175.40" y="61.00" font-size="2.8" fill="#16202a" text-anchor="end">3V3</text>
+<path d="M178.00 71.00L236.00 71.00" fill="none" stroke="#8d6e00" stroke-width="0.6"/>
+<circle cx="236" cy="71" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="238.60" y="72.00" font-size="2.8" fill="#16202a" text-anchor="start">data</text>
+<circle cx="178" cy="71" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="175.40" y="72.00" font-size="2.8" fill="#16202a" text-anchor="end">PROBE</text>
+<path d="M178.00 82.00L236.00 82.00" fill="none" stroke="#16202a" stroke-width="0.6"/>
+<circle cx="236" cy="82" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="238.60" y="83.00" font-size="2.8" fill="#16202a" text-anchor="start">black</text>
+<circle cx="178" cy="82" r="1" fill="#fff" stroke="#16202a" stroke-width="0.35"/>
+<text x="175.40" y="83.00" font-size="2.8" fill="#16202a" text-anchor="end">GND</text>
+<path d="M206.00 60.00L206.00 71.00" fill="none" stroke="#16202a" stroke-width="0.6"/>
+<rect x="204.5" y="61.0" width="3" height="9" fill="#fff" stroke="#16202a" stroke-width="0.4"/>
+<text x="209.00" y="66.50" font-size="2.8" fill="#16202a" text-anchor="start">4.7 kΩ</text>
+<circle cx="206" cy="60" r="0.9" fill="#16202a"/>
+<circle cx="206" cy="71" r="0.9" fill="#16202a"/>
+<path d="M150.00 102.00L150.00 112.00" fill="none" stroke="#16202a" stroke-width="0.6"/>
+<text x="150.00" y="116.00" font-size="2.8" fill="#16202a" text-anchor="middle">USB, from the printer or a 5 V supply</text>
+<text x="259.00" y="97.00" font-size="2.6" fill="#5d6975" text-anchor="middle">Data is white or yellow.</text>
+<text x="259.00" y="100.60" font-size="2.6" fill="#5d6975" text-anchor="middle">Ground can be blue.</text>
+<rect x="14" y="122.0" width="120" height="5.6" fill="#e8edf2"/>
+<text x="15.20" y="125.86" font-size="2.8" fill="#16202a" text-anchor="start" font-weight="bold">Signal</text>
+<text x="49.20" y="125.86" font-size="2.8" fill="#16202a" text-anchor="start" font-weight="bold">Hosyond ESP32-S3 N16R8</text>
+<text x="95.20" y="125.86" font-size="2.8" fill="#16202a" text-anchor="start" font-weight="bold">Seeed XIAO ESP32C3</text>
+<path d="M14.00 127.60L134.00 127.60" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="15.20" y="131.46" font-size="2.8" fill="#16202a" text-anchor="start">FAN PWM</text>
+<text x="49.20" y="131.46" font-size="2.8" fill="#16202a" text-anchor="start">4</text>
+<text x="95.20" y="131.46" font-size="2.8" fill="#16202a" text-anchor="start">D1</text>
+<path d="M14.00 133.20L134.00 133.20" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="15.20" y="137.06" font-size="2.8" fill="#16202a" text-anchor="start">PROBE</text>
+<text x="49.20" y="137.06" font-size="2.8" fill="#16202a" text-anchor="start">5</text>
+<text x="95.20" y="137.06" font-size="2.8" fill="#16202a" text-anchor="start">D2</text>
+<path d="M14.00 138.80L134.00 138.80" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="15.20" y="142.66" font-size="2.8" fill="#16202a" text-anchor="start">FAN TACH</text>
+<text x="49.20" y="142.66" font-size="2.8" fill="#16202a" text-anchor="start">6</text>
+<text x="95.20" y="142.66" font-size="2.8" fill="#16202a" text-anchor="start">D3</text>
+<path d="M14.00 144.40L134.00 144.40" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="15.20" y="148.26" font-size="2.8" fill="#16202a" text-anchor="start">5V</text>
+<text x="49.20" y="148.26" font-size="2.8" fill="#16202a" text-anchor="start">5V, once checked</text>
+<text x="95.20" y="148.26" font-size="2.8" fill="#16202a" text-anchor="start">5V</text>
+<path d="M14.00 150.00L134.00 150.00" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="15.20" y="153.86" font-size="2.8" fill="#16202a" text-anchor="start">3V3</text>
+<text x="49.20" y="153.86" font-size="2.8" fill="#16202a" text-anchor="start">3V3</text>
+<text x="95.20" y="153.86" font-size="2.8" fill="#16202a" text-anchor="start">3V3</text>
+<path d="M14.00 155.60L134.00 155.60" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="15.20" y="159.46" font-size="2.8" fill="#16202a" text-anchor="start">GND</text>
+<text x="49.20" y="159.46" font-size="2.8" fill="#16202a" text-anchor="start">GND, any</text>
+<text x="95.20" y="159.46" font-size="2.8" fill="#16202a" text-anchor="start">GND</text>
+<path d="M14.00 161.20L134.00 161.20" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<path d="M14.00 122.00L14.00 161.20" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<path d="M48.00 122.00L48.00 161.20" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<path d="M94.00 122.00L94.00 161.20" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<path d="M134.00 122.00L134.00 161.20" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<path d="M14.00 122.00L134.00 122.00" fill="none" stroke="#5d6975" stroke-width="0.12"/>
+<text x="146.00" y="125.00" font-size="2.7" fill="#16202a" text-anchor="start" font-weight="bold">CHECK THE 5V PIN FIRST</text>
+<text x="146.00" y="129.10" font-size="2.7" fill="#16202a" text-anchor="start">On many ESP32-S3 boards the 5V pin gives little or no power from USB until</text>
+<text x="146.00" y="133.20" font-size="2.7" fill="#16202a" text-anchor="start">two pads marked IN-OUT are joined with solder. Before you connect the fan,</text>
+<text x="146.00" y="137.30" font-size="2.7" fill="#16202a" text-anchor="start">plug the board in and measure about 5 V between 5V and GND.</text>
+<text x="146.00" y="141.40" font-size="2.7" fill="#16202a" text-anchor="start">With the pads joined, power the board only by USB.</text>
+<text x="146.00" y="145.50" font-size="2.7" fill="#16202a" text-anchor="start" font-weight="bold">RULES FOR ANOTHER BOARD</text>
+<text x="146.00" y="149.60" font-size="2.7" fill="#16202a" text-anchor="start">It needs an ESP32 with 3.3 V pins, a 5 V pin that USB feeds, and three free pins.</text>
+<text x="146.00" y="153.70" font-size="2.7" fill="#16202a" text-anchor="start">The fan's speed wire must never be pulled up to 5 V. The program pulls it to 3.3 V.</text>
+<text x="146.00" y="157.80" font-size="2.7" fill="#16202a" text-anchor="start">The fan draws up to 0.35 A, and a USB 2 port may give only 0.5 A, so Wi-Fi is off.</text>
+<text x="10.00" y="196.40" font-size="4.4" fill="#16202a" text-anchor="start" font-weight="bold">Chambermaid v1: wiring</text>
+<text x="10.00" y="201.30" font-size="2.6" fill="#5d6975" text-anchor="start">Pin numbers come from firmware/chambermaid/chambermaid.ino. Go by a fan's pin order if its wires are all one color.</text>
+<text x="203.00" y="195.40" font-size="2.4" fill="#5d6975" text-anchor="start">All sizes in mm, measured on the</text>
+<text x="203.00" y="198.60" font-size="2.4" fill="#5d6975" text-anchor="start">print files. Not scaled for plastic</text>
+<text x="203.00" y="201.80" font-size="2.4" fill="#5d6975" text-anchor="start">shrinkage. Don't scale the paper.</text>
+<text x="265.00" y="196.40" font-size="4" fill="#16202a" text-anchor="start" font-weight="bold">Sheet 10</text>
+<text x="265.00" y="201.30" font-size="2.6" fill="#5d6975" text-anchor="start">MIT license</text>
+</svg>

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Box test, slot" {
   // A piece of the real box front, with both slots and the pocket for the catch
   use box = part("housing.part")
@@ -8,11 +8,11 @@ part "Box test, slot" {
   or made by print(walls: 3, infill: 15), material "ASA"
 
   whole = import(box)
-  sketch rest_plan on xz(1) { outline = rect(900, 900) - rect(133, 57, center: [-8.5, 28.5]) }
-  rest = cut(rest_plan, depth: box.depth + 2)
-  sketch behind_plan on xz(-9) { outline = rect(900, 900) }
+  sketch rest_plan on xz(1 mm) { outline = rect(900 mm, 900 mm) - rect(133 mm, 57 mm, center: [-8.5 mm, 28.5 mm]) }
+  rest = cut(rest_plan, depth: box.depth + 2 mm)
+  sketch behind_plan on xz(-9 mm) { outline = rect(900 mm, 900 mm) }
   behind = cut(behind_plan, depth: box.depth)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame print_bed = place(origin: [-8.5, 0, 28], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [-8.5 mm, 0, 28 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

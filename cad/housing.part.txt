@@ -1,83 +1,110 @@
-partdown 2
+partdown 3
 part "Fan and carbon housing" {
+  use tray = part("controller_tray.part")
   material "PETG"
   color "#f2eee4"
   made by print(walls: 3, infill: 15)
   or made by print(walls: 3, infill: 15), material "ASA"
 
-  param depth: length = 77 in 77..110 "Depth"
-  param slide_gap: length = 0.2 in 0.1..0.35 "Slack on the riser's rails"
-  param tall: length = 158 in 158..158 "Height"
+  param depth: length = 77 mm in 77..110 mm "Depth"
+  param slide_gap: length = 0.4 mm in 0.2..0.6 mm "Slack on the riser's rails"
+  param flare: length = 0.6 mm in 0..1 mm "Extra slack at the slots' mouths"
+  param roof_gap: length = 0.9 mm in 0.3..1.2 mm "Slack behind the rails"
+  param catch_relief: length = 1.2 mm in 0..1.6 mm "Relief for the riser's catch"
+  param post_d: length = 26 mm in 18..28 mm "Post for the spare cord"
+  param tall: length = 158 mm in 158..158 mm "Height"
   let mid = tall / 2
-  let air = formula(half, slant, is: polygon([[-half, mid - slant + half], [-half, mid + slant - half], [half - slant, mid + half], [slant - half, mid + half], [half, mid + slant - half], [half, mid - slant + half], [slant - half, mid - half], [half - slant, mid - half]]))
+  // why: the riser is already printed, so its rails, port, catch and probe hole stay put. The rest of the box sits this far to one side, which puts the probe in the dry side, clear of the cartridge.
+  let cx = -24 mm
+  let air = formula(half, slant, is: polygon([[cx - half, mid - slant + half], [cx - half, mid + slant - half], [cx + half - slant, mid + half], [cx + slant - half, mid + half], [cx + half, mid + slant - half], [cx + half, mid - slant + half], [cx + slant - half, mid - half], [cx + half - slant, mid - half]]))
 
-  sketch outside on xz { outline = rect(201, tall, center: [21.5, mid], corner: 10) }
+  sketch outside on xz { outline = rect(201 mm, tall, center: [cx + 21.5 mm, mid], corner: 10 mm) }
   block = extrude(outside, depth, down: true)
-  soft_front = fillet(edges(block.front, block.sides), 2)
+  soft_front = fillet(edges(block.front, block.sides), 2 mm)
 
   // Where the cartridge, foam and fan go
-  sketch filter_bay on xz(-23) { outline = air(76, 136) }
+  sketch filter_bay on xz(-23 mm) { outline = air(76 mm, 136 mm) }
   filter_space = cut(filter_bay, depth: depth)
   // why: the narrower front leaves a ledge that the cartridge seals against with foam tape
-  sketch plenum_plan on xz(-3) { outline = air(72, 130) }
+  sketch plenum_plan on xz(-3 mm) { outline = air(72 mm, 130 mm) }
   plenum = cut(plenum_plan, depth: depth)
 
-  // Dry side for the electronics, walled off from the hot air
-  sketch bay_plan on xz(-3) { outline = rect(40, 152, center: [99, mid]) - rect(12, 12, center: [116.5, 5.5]) - rect(12, 12, center: [116.5, tall - 5.5]) }
+  // Dry side for the probe's cord and the electronics, walled off from the hot air
+  sketch bay_plan on xz(-3 mm) { outline = rect(40 mm, 152 mm, center: [cx + 99 mm, mid]) - rect(12 mm, 12 mm, center: [cx + 116.5 mm, 5.5 mm]) - rect(12 mm, 12 mm, center: [cx + 116.5 mm, tall - 5.5 mm]) }
   bay = cut(bay_plan, depth: depth)
 
   // Thicker walls round the slots for the riser's rails, and behind its catch
-  sketch slot_wall_plan on xz(-2) { outline = rect(14.8, 53, center: [-64.9, 30.5]) + rect(12.4, 53, center: [48.5, 30.5]) + rect(16, 12, center: [-7, 11]) }
-  slot_walls = extrude(slot_wall_plan, 6, down: true)
+  sketch slot_wall_plan on xz(-2 mm) { outline = rect(15.6 mm, 53 mm, center: [-65 mm, 30.5 mm]) + rect(13 mm, 53 mm, center: [48.8 mm, 30.5 mm]) + rect(16 mm, 12 mm, center: [-7 mm, 11 mm]) }
+  slot_walls = extrude(slot_wall_plan, 6 mm, down: true)
 
   // The standard port, matching the riser's pad
-  sketch port_plan on xz { outline = rect(100, 36, center: [-8, 30], corner: 3) - rect(16, 5, center: [-7, 14.5]) }
-  port = cut(port_plan, depth: 10)
+  sketch port_plan on xz { outline = rect(100 mm, 36 mm, center: [-8 mm, 30 mm], corner: 3 mm) - rect(16 mm, 5 mm, center: [-7 mm, 14.5 mm]) }
+  port = cut(port_plan, depth: 10 mm)
 
-  // Slots that slide down over the riser's rails. Their closed tops rest on the rails and carry the box.
-  let g = slide_gap
-  let slot_shape = formula(x, is: polygon([[x - 2.7 - g, -0.5], [x + 2.7 + g, -0.5], [x + 2.7 + g, 0], [x + 2.2 + g, 0.5], [x + 2.2 + g, 2 - 1.5 * g], [x + 4 + g, 3.8 - 1.5 * g], [x + 4 + g, 5.2 + g], [x - 4 - g, 5.2 + g], [x - 4 - g, 3.8 - 1.5 * g], [x - 2.2 - g, 2 - 1.5 * g], [x - 2.2 - g, 0.5], [x - 2.7 - g, 0]]))
-  sketch rail_slot_plan on xy(52) { outline = slot_shape(-65) + slot_shape(48.5) }
-  rail_slots = cut(rail_slot_plan, depth: 60)
+  // Slots that drop over the riser's rails. Their closed tops rest on the rails and carry the box.
+  // why: they widen toward their mouths, so the box falls freely and only finds its place at the end
+  let slot_shape = formula(x, g, is: polygon([[x - 2.7 mm - g, -0.5 mm], [x + 2.7 mm + g, -0.5 mm], [x + 2.7 mm + g, 0], [x + 2.2 mm + g, 0.5 mm], [x + 2.2 mm + g, 2 mm - 1.2 * slide_gap], [x + 4 mm + g, 3.8 mm - 1.2 * slide_gap], [x + 4 mm + g, 5.2 mm + roof_gap], [x - 4 mm - g, 5.2 mm + roof_gap], [x - 4 mm - g, 3.8 mm - 1.2 * slide_gap], [x - 2.2 mm - g, 2 mm - 1.2 * slide_gap], [x - 2.2 mm - g, 0.5 mm], [x - 2.7 mm - g, 0]]))
+  sketch slot_a_top on xy(52 mm) { outline = slot_shape(-65 mm, slide_gap) }
+  sketch slot_a_mouth on xy(-0.5 mm) { outline = slot_shape(-65 mm, slide_gap + flare) }
+  rail_slot_a = cut(loft: [slot_a_top, slot_a_mouth])
+  sketch slot_b_top on xy(52 mm) { outline = slot_shape(48.5 mm, slide_gap) }
+  sketch slot_b_mouth on xy(-0.5 mm) { outline = slot_shape(48.5 mm, slide_gap + flare) }
+  rail_slot_b = cut(loft: [slot_b_top, slot_b_mouth])
   // The riser's catch clicks in here, above a lip
-  sketch catch_pocket_plan on xz { outline = rect(9.1, 7.7, center: [-7.05, 7.75]) }
-  catch_pocket = cut(catch_pocket_plan, depth: 2.6)
+  sketch catch_pocket_plan on xz { outline = rect(9.1 mm, 7.7 mm, center: [-7.05 mm, 7.75 mm]) }
+  catch_pocket = cut(catch_pocket_plan, depth: 2.6 mm)
+  // why: the lip sits back, so the box's own weight is enough to push past the catch
+  sketch catch_relief_plan on xz { outline = rect(9.1 mm, 6 mm, center: [-7.05 mm, 2 mm]) }
+  catch_path = cut(catch_relief_plan, depth: catch_relief)
 
-  // A split collar grips the probe. A cable tie round it holds it tight.
-  sketch collar_plan on xz(-2) { outline = circle(d: 11, center: [62, 30]) }
-  collar = extrude(collar_plan, 9, down: true)
-  sketch probe_plan on xz { outline = circle(d: 6.3, center: [62, 30]) }
-  probe_bore = cut(probe_plan, depth: 20)
-  sketch slit_plan on xz(-5) { outline = rect(12, 1.5, center: [62, 30]) }
-  slit = cut(slit_plan, depth: 10)
+  // A split collar grips the probe. A cable tie round it holds it tight. The cord has the whole dry side behind it.
+  sketch collar_plan on xz(-2 mm) { outline = circle(d: 11 mm, center: [62 mm, 30 mm]) }
+  collar = extrude(collar_plan, 9 mm, down: true)
+  sketch probe_plan on xz { outline = circle(d: 6.3 mm, center: [62 mm, 30 mm]) }
+  probe_bore = cut(probe_plan, depth: 20 mm)
+  sketch slit_plan on xz(-5 mm) { outline = rect(12 mm, 1.5 mm, center: [62 mm, 30 mm]) }
+  slit = cut(slit_plan, depth: 10 mm)
 
-  // Cables into the dry side
-  sketch probe_cable on yz(80) { outline = circle(d: 7, center: [16, 30]) }
-  probe_cable_hole = cut(probe_cable, depth: 10)
-  sketch fan_cable on yz(80) { outline = rect(16, 14, center: [depth - 7, 125]) }
-  fan_cable_notch = cut(fan_cable, depth: 5)
+  // The fan's cable comes into the dry side here
+  sketch fan_cable on yz(cx + 80 mm) { outline = rect(16 mm, 14 mm, center: [depth - 7 mm, 60 mm]) }
+  fan_cable_notch = cut(fan_cable, depth: 5 mm)
 
-  // A 30 x 70 mm perfboard slides into these grooves
-  sketch shelf_plan on xz(-2) { outline = rect(17, 2.4, center: [87, 74.8]) + rect(2, 4, center: [86.95, 72.2]) + rect(2, 4, center: [90.85, 72.2]) }
-  shelf = extrude(shelf_plan, 34, down: true)
-  sketch rail_plan on xz(-2) { outline = rect(2, 4, center: [86.95, 4.5]) }
-  rail = extrude(rail_plan, 34, down: true)
-  // why: this side stops short so the controller can slide past
-  sketch short_rail_plan on xz(-2) { outline = rect(2, 4, center: [90.85, 4.5]) }
-  short_rail = extrude(short_rail_plan, 7, down: true)
+  // The controller tray clicks up into the bottom, with its lid flush. This thick rim guides it, and its two legs catch above it.
+  // why: most printers have their USB ports low down, so the cable plugs in from underneath
+  let tray_x = cx + 94.6 mm
+  let tray_y = 40 mm
+  let lid_deep = 3 mm
+  let rim_top = lid_deep + tray.rim_deep
+  sketch rim_plan on xz(-2 mm) { outline = polygon([[cx + 78.5 mm, 2 mm], [cx + 111.5 mm, 2 mm], [cx + 111.5 mm, 9 mm], [cx + 119.5 mm, 9 mm], [cx + 119.5 mm, rim_top], [cx + 78.5 mm, rim_top]]) }
+  tray_rim = extrude(rim_plan, tray_y + tray.open_long / 2 + 5 mm, down: true)
+  sketch tray_plan on xy(rim_top + 1 mm) { outline = rect(tray.open_wide, tray.open_long, center: [tray_x + tray.open_x, tray_y]) }
+  tray_opening = cut(tray_plan, depth: rim_top + 3 mm)
+  // The passage is roomier below the catches, so a small screwdriver can reach up and push each leg in
+  // why: it's the full width, so the ledge the legs hold on to stays in one piece and prints without supports
+  sketch pry_room_plan on xy(rim_top - 3 mm) { outline = rect(tray.open_wide, tray.open_long + 3.6 mm, center: [tray_x + tray.open_x, tray_y]) }
+  pry_room = cut(pry_room_plan, depth: rim_top)
+  sketch lid_plan on xy(lid_deep) { outline = rect(32.2 mm, 51.6 mm, center: [tray_x + tray.open_x, tray_y], corner: 3 mm) }
+  lid_recess = cut(lid_plan, depth: lid_deep + 2 mm)
 
-  // USB-C plug comes up from below
-  sketch usb_plan on xy(4) { outline = rect(12, 14, center: [94, 19], corner: 2) }
-  usb_opening = cut(usb_plan, depth: 6)
+  // Wind the probe's spare cord round this post. It stands on the same wall as the probe.
+  let post_at = [cx + 99 mm, 130 mm]
+  sketch post_plan on xz(-2 mm) { outline = circle(d: post_d, center: post_at) }
+  cord_post = extrude(post_plan, 48 mm, down: true)
+  // Its end flares out so the turns can't slip off
+  sketch flare_low on xz(-49.9 mm) { outline = circle(d: post_d, center: post_at) }
+  sketch flare_high on xz(-52 mm) { outline = circle(d: post_d + 4 mm, center: post_at) }
+  post_flare = loft([flare_low, flare_high])
+  sketch post_cap_plan on xz(-51.9 mm) { outline = circle(d: post_d + 4 mm, center: post_at) }
+  post_cap = extrude(post_cap_plan, 1.5 mm, down: true)
 
-  frame rear_face = place(origin: [0, depth, 0], z: [0, 1, 0], x: [1, 0, 0])
-  lid_inserts = hole(rear_face, at: [[-71.4, -7.6], [71.4, -7.6], [-71.4, 7.6 - tall], [71.4, 7.6 - tall], [114.4, -7.6], [114.4, 7.6 - tall]], d: 4, depth: 7)
+  frame rear_face = place(origin: [cx, depth, 0], z: [0, 1, 0], x: [1, 0, 0])
+  lid_inserts = hole(rear_face, at: [[-71.4 mm, -7.6 mm], [71.4 mm, -7.6 mm], [-71.4 mm, 7.6 mm - tall], [71.4 mm, 7.6 mm - tall], [114.4 mm, -7.6 mm], [114.4 mm, 7.6 mm - tall]], d: 4 mm, depth: 7 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame filter_seat = place(origin: [0, 25, mid], z: [0, 1, 0], x: [1, 0, 0])
-  frame fan_seat = place(origin: [0, 52, mid], z: [0, 1, 0], x: [1, 0, 0])
-  frame lid_seat = place(origin: [0, depth, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame probe_seat = place(origin: [62, 11, 30], z: [0, 1, 0], x: [1, 0, 0])
-  frame board_seat = place(origin: [88.1, 4, 3.4], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [21.5, 0, mid], z: [0, -1, 0], x: [1, 0, 0])
+  frame filter_seat = place(origin: [cx, 25 mm, mid], z: [0, 1, 0], x: [1, 0, 0])
+  frame fan_seat = place(origin: [cx, 52 mm, mid], z: [0, 1, 0], x: [1, 0, 0])
+  frame lid_seat = place(origin: [cx, depth, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame probe_seat = place(origin: [62 mm, 11 mm, 30 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame tray_seat = place(origin: [tray_x, tray_y, lid_deep], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [cx + 21.5 mm, 0, mid], z: [0, -1, 0], x: [1, 0, 0])
 }
