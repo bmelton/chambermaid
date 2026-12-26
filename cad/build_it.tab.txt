@@ -2,11 +2,12 @@
  "title": "Build it",
  "about": "Print, wire and mount it",
  "show": "build",
- "format": "2.118",
+ "format": "4.160",
+ "migratedFrom": "1shmded=nmajh4",
  "before": [
   {
-   "title": "Measure your printer",
-   "note": "Measure the top edge's width and depth, and the distance from each edge to the middle of the round corner recesses. If they differ from 413 mm, 507 mm and the peg distances in the riser's sizes, change those before printing."
+   "title": "Measure your printer and SAMLA box",
+   "note": "The sizes come from two published U1 covers and a SAMLA adapter. The pegs are the part that must line up, so measure between the middles of the printer's corner holes: 369 mm (14 1/2 in) side to side, and 455 mm (17 7/8 in) front to back. Then check that the SAMLA's rim is no more than 388 mm (15 1/4 in) wide and 559 mm (22 in) long."
   },
   {
    "title": "Print one peg first",
@@ -14,7 +15,11 @@
   },
   {
    "title": "Print the joint test",
-   "note": "Print the tongue and three slots from the joint test files. The dots mean 0.15, 0.20 and 0.25 mm of slack. Pick the tightest slot that you can press on by hand, then set that slack on the two riser quarters with slots. They use 0.20 mm now. Then print the box joint test, a rail and a slot, and check that they slide together and click."
+   "note": "Print the tongue and three slots from the joint test files. The dots mean 0.15, 0.20 and 0.25 mm of slack. Pick the tightest slot that you can press on by hand, then set that slack on the three riser pieces with slots. They use 0.25 mm now. Then print the box joint test, a rail and a slot, and check that they slide together and click."
+  },
+  {
+   "title": "Pick the tray for your board",
+   "note": "Board 8, the Hosyond ESP32-S3 N16R8, is chosen now. For another board, set Which controller board in the design to match it. Measure yours before printing: this tray expects about 58 x 28 mm (2 1/4 x 1 1/8 in), and copies vary."
   }
  ],
  "buy": [
@@ -35,7 +40,7 @@
   },
   {
    "name": "Foam tape, 5 mm wide, 3 mm thick",
-   "note": "About 600 mm",
+   "note": "About 2.6 m: 600 mm for the cartridge, and the rest under the SAMLA's rim",
    "count": 1
   },
   {
@@ -48,8 +53,9 @@
    "count": 1
   },
   {
-   "name": "4-pin and 3-pin 2.54 mm headers",
-   "count": 1
+   "name": "Female jumper wires, 2.54 mm",
+   "count": 8,
+   "note": "To plug the fan, probe and resistors onto the board"
   },
   {
    "name": "Small cable tie",
@@ -57,7 +63,7 @@
   },
   {
    "name": "USB-A to USB-C cable",
-   "note": "One with an inline switch saves unplugging it for ABS",
+   "note": "Or micro-USB, to suit the board. It plugs in underneath the box. One with an inline switch saves unplugging it for ABS.",
    "count": 1
   }
  ],
@@ -70,21 +76,31 @@
  "steps": [
   {
    "title": "Slide the riser together",
-   "note": "Stand the front left and rear right quarters on a flat table. Lower the other two over their tongues, and press down over each seam until the arms click. To take it apart, pull each arm's free end inward while you lift that quarter.",
+   "note": "Stand the front right, rear right and middle left pieces on a flat table. They have the tongues. Lower the other three over them, and press down over each seam until the arms click. To take it apart, pull each arm's free end inward while you lift the piece.",
    "moves": [
     {
-     "add": "front_right",
-     "on": "front_left",
+     "add": "front_left",
+     "on": "front_right",
      "from": "+z"
     },
     {
-     "add": "rear_right",
-     "on": "front_right",
+     "add": "middle_left",
+     "on": "front_left",
      "from": "-z"
     },
     {
      "add": "rear_left",
-     "on": "front_left",
+     "on": "middle_left",
+     "from": "+z"
+    },
+    {
+     "add": "rear_right",
+     "on": "rear_left",
+     "from": "-z"
+    },
+    {
+     "add": "middle_right",
+     "on": "rear_right",
      "from": "+z"
     }
    ]
@@ -124,25 +140,14 @@
   },
   {
    "title": "Solder the controller board",
-   "note": "Fan: black to GND, yellow to 5V, green to D3, blue through 1 kΩ to D1. Probe: red to 3V3, black to GND, data to D2, with 4.7 kΩ between data and 3V3. Load the program and test it before going on.",
+   "note": "These pins are for the Hosyond ESP32-S3 N16R8. Fan: black to GND, yellow to 5V, green to 6, blue through 1 kΩ to 4. Probe: red to 3V3, black to GND, data to 5, with 4.7 kΩ between data and 3V3. On many boards like this the 5V pin gives no power until you join the two pads marked IN-OUT with solder. Check for about 5 V there before you connect the fan. After joining them, power the board only by USB. Load the program and test it before going on.",
    "show": [
     "board"
    ]
   },
   {
-   "title": "Slide the board into its grooves",
-   "note": "The USB socket faces the opening underneath. A dab of hot glue keeps it there.",
-   "moves": [
-    {
-     "add": "board",
-     "on": "housing",
-     "from": "+y"
-    }
-   ]
-  },
-  {
    "title": "Fit the probe",
-   "note": "Push the steel tip through the collar until it shows inside the riser. Tighten a cable tie round the collar. Take the cable through the round hole to the board, and seal that hole with hot glue.",
+   "note": "Push the steel tip through the collar until it shows inside the riser. Tighten a cable tie round the collar. Let the cord run back and up in a wide bend, and wind the spare round the post near the top. Leave about 6 inches loose at the end to reach out through the bottom.",
    "moves": [
     {
      "add": "probe",
@@ -176,7 +181,7 @@
   },
   {
    "title": "Screw the fan to the back",
-   "note": "Use the screws that came with the fan. The arrow on its frame should point out through the guard. Plug it into the board through the notch.",
+   "note": "Use the screws that came with the fan. The arrow on its frame should point out through the guard. Pass its cable through the notch into the narrow side.",
    "moves": [
     {
      "add": "fan",
@@ -208,8 +213,30 @@
    ]
   },
   {
-   "title": "Slide the box onto the riser",
-   "note": "Lower the box so that its two slots run down over the riser's rails, and press until it clicks. The probe drops into the notch beside them. To take the box off, pull the arm inside the riser inward and lift the box.",
+   "title": "Click the board into its tray",
+   "note": "Tilt the board so that its USB socket goes into the opening in the lid first. Then press the other end down past the two catches. Its pins go through the long slots, and the jumper wires plug on from behind.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "tray",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Click the tray into the bottom",
+   "note": "Bring the fan's and probe's wires out through the opening in the bottom, and plug them onto the board. Push the tray up until both ends click and its lid is flush. To take it out, push a small screwdriver into the slot at one end to free that leg, ease that end out, then do the other. The USB cable plugs in from underneath.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "housing",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Drop the box onto the riser",
+   "note": "This shows the rear vent. Hold the box level, set its two slots over the tops of the riser's rails, and let it down. Its own weight should take it to the bottom, where it clicks. The probe drops into the notch beside the rails. To take the box off, pull the arm inside the riser inward and lift the box.",
    "moves": [
     {
      "add": "housing",
@@ -220,12 +247,13 @@
   },
   {
    "title": "Set it on the printer",
-   "note": "Drop the pegs into the corner recesses, put your top hat on the riser, and check that no cable or tube is pinched at the full reach of every toolhead. Leave at least 80 mm behind the guard."
+   "note": "Drop the pegs into the corner recesses, with the long floor at the back. Lower it straight down over the cable arches, so nothing has to be unplugged, and check that all four cable holders stand clear of the floor. Run foam tape round the riser's top ledge, inside the low fence. Set the SAMLA on it upside down, and check that no cable or tube is pinched at the full reach of every toolhead. Leave at least 80 mm behind the guard."
   }
  ],
  "flexible": [
-  "front_left",
+  "front_right",
   "rear_right",
+  "middle_left",
   "rotor"
  ]
 }

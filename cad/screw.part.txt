@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Back screw" {
   bought
   designation "M3 x 8 mm button head screw"
   material "304 stainless"
   color "#a7adb3"
-  sketch head_plan on xy { outline = circle(d: 5.7) }
-  head = extrude(head_plan, 1.7)
-  soft = fillet(edges(head.top, head.sides), 1)
-  sketch socket_plan on head.top { outline = ngon(6, across: 2) }
-  socket = cut(socket_plan, depth: 1)
-  sketch shank_plan on head.bottom { outline = circle(d: 3) }
-  shank = extrude(shank_plan, 8)
+  sketch head_plan on xy { outline = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.7 mm)
+  soft = fillet(edges(head.top, head.sides), 1 mm)
+  sketch socket_plan on head.top { outline = ngon(6, across: 2 mm) }
+  socket = cut(socket_plan, depth: 1 mm)
+  sketch shank_plan on head.bottom { outline = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 8 mm)
   frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

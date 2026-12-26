@@ -1,9 +1,15 @@
-partdown 2
+partdown 3
 assembly "Chambermaid v1" {
-  use front_left = part("riser_tongue.part", rear: 0)
-  use front_right = part("riser_socket.part", rear: 0)
-  use rear_left = part("riser_socket.part", rear: 1)
-  use rear_right = part("riser_tongue.part", rear: 1)
+  // The fan box fits all three. Only the rear riser pieces change.
+  param vent: count = 0 in 0..2 "Vent at rear, left or right"
+  // Print the tray that suits the board. The box stays the same.
+  param controller: count = 8 in 0..8 "Which controller board"
+  use front_right = part("riser_tongue.part", place: 0, vent: vent)
+  use rear_right = part("riser_tongue.part", place: 1, vent: vent)
+  use middle_left = part("riser_tongue.part", place: 2, vent: vent)
+  use front_left = part("riser_socket.part", place: 0, vent: vent)
+  use rear_left = part("riser_socket.part", place: 1, vent: vent)
+  use middle_right = part("riser_socket.part", place: 2, vent: vent)
   use peg_a = part("peg.part")
   use peg_b = part("peg.part")
   use peg_c = part("peg.part")
@@ -16,12 +22,15 @@ assembly "Chambermaid v1" {
   use back = part("back.part")
   use screws = part("screw.part", copies: 6)
   use probe = part("probe.part")
-  use board = part("board.part")
+  use tray = part("controller_tray.part", board: controller)
+  use board = part("board.part", board: controller)
 
   joint j1 = fixed(world, front_left.base, same_way: true)
   joint j2 = fixed(front_left.base, front_right.base, same_way: true)
   joint j3 = fixed(front_left.base, rear_left.base, same_way: true)
   joint j4 = fixed(front_left.base, rear_right.base, same_way: true)
+  joint j5 = fixed(front_left.base, middle_left.base, same_way: true)
+  joint j6 = fixed(front_left.base, middle_right.base, same_way: true)
   joint p1 = fixed(front_left.peg_seat, peg_a.top, same_way: true)
   joint p2 = fixed(front_right.peg_seat, peg_b.top, same_way: true)
   joint p3 = fixed(rear_left.peg_seat, peg_c.top, same_way: true)
@@ -34,5 +43,6 @@ assembly "Chambermaid v1" {
   joint lid = fixed(housing.lid_seat, back.seat)
   joint lid_screws = fixed(back.screw_seats, screws.under)
   joint sensor = fixed(housing.probe_seat, probe.tail, same_way: true)
-  joint brain = fixed(housing.board_seat, board.corner, same_way: true)
+  joint tray_place = fixed(housing.tray_seat, tray.seat, same_way: true)
+  joint brain = fixed(tray.board_seat, board.corner, same_way: true)
 }

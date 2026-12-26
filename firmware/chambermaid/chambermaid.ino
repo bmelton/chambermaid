@@ -1,7 +1,8 @@
 // Chambermaid v1: vents a printer chamber while PLA is printing.
 //
 // Powered means "keep the chamber cool". For ABS or ASA, unplug it.
-// Board:     Seeed Studio XIAO ESP32C3 ("XIAO_ESP32C3" in the esp32 board package)
+// Boards:    Hosyond ESP32-S3 N16R8 ("ESP32S3 Dev Module" in the esp32 board package)
+//            Seeed Studio XIAO ESP32C3 ("XIAO_ESP32C3")
 // Libraries: OneWire, DallasTemperature
 
 #include <DallasTemperature.h>
@@ -18,9 +19,22 @@ const FanSettings SETTINGS = {
     35,     // slowest speed, percent
 };
 
-const int PIN_FAN_PWM = D1;   // to the fan's PWM wire, through 1 kOhm
-const int PIN_PROBE = D2;     // DS18B20 data, with 4.7 kOhm to 3V3
-const int PIN_FAN_TACH = D3;  // the fan's speed wire
+// PIN_FAN_PWM:  to the fan's PWM wire, through 1 kOhm
+// PIN_PROBE:    DS18B20 data, with 4.7 kOhm to 3V3
+// PIN_FAN_TACH: the fan's speed wire
+// To add a board, add its three pins here. Avoid pins used at start-up, for USB or for memory.
+#if defined(ARDUINO_XIAO_ESP32C3)
+const int PIN_FAN_PWM = D1;
+const int PIN_PROBE = D2;
+const int PIN_FAN_TACH = D3;
+#elif defined(ARDUINO_ESP32S3_DEV)
+// Pins 4, 5 and 6 are next to each other, beside RST. Pins 35 to 37 belong to this board's memory.
+const int PIN_FAN_PWM = 4;
+const int PIN_PROBE = 5;
+const int PIN_FAN_TACH = 6;
+#else
+#error "Add this board's three pins above."
+#endif
 
 const int PWM_HZ = 25000;  // Noctua's target frequency
 const int PWM_BITS = 8;

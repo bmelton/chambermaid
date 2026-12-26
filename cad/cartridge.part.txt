@@ -1,34 +1,34 @@
-partdown 2
+partdown 3
 part "Carbon cartridge" {
   material "PETG"
   color "#d9683a"
   made by print(walls: 2, infill: 20)
   or made by print(walls: 2, infill: 20), material "ASA"
-  param size: length = 150.5 in 100..150.5 "Width"
-  param bed: length = 15 in 8..15 "Carbon depth"
-  param gap: length = 2.8 in 1.5..3.5 "Slots, smaller than the pellets"
+  param size: length = 150.5 mm in 100..150.5 mm "Width"
+  param bed: length = 15 mm in 8..15 mm "Carbon depth"
+  param gap: length = 2.8 mm in 1.5..3.5 mm "Slots, smaller than the pellets"
   let half = size / 2
-  let slant = 134
+  let slant = 134 mm
   let shape = formula(h, s, is: polygon([[h, s - h], [s - h, h], [h - s, h], [-h, s - h], [-h, h - s], [h - s, -h], [s - h, -h], [h, h - s]]))
-  let cell = (size - 4 - 3.2) / 3
-  let step = cell + 1.6
+  let cell = (size - 4 mm - 3.2 mm) / 3
+  let step = cell + 1.6 mm
 
   sketch outside on xy { outline = shape(half, slant) }
-  tray = extrude(outside, bed + 2)
+  tray = extrude(outside, bed + 2 mm)
   // Nine cells stop the carbon settling into one big gap at the top
   sketch cells on tray.top {
     square = repeat(rect(cell, cell), at: grid(center: [0, 0], count: [3, 3], step: [step, step]))
-    posts = repeat(circle(d: 8), at: grid(center: [0, 0], count: [2, 2], step: [step, step]))
-    outline = (square & shape(half - 2, slant - 2.8)) - posts
+    posts = repeat(circle(d: 8 mm), at: grid(center: [0, 0], count: [2, 2], step: [step, step]))
+    outline = (square & shape(half - 2 mm, slant - 2.8 mm)) - posts
   }
   pockets = cut(cells, depth: bed)
   sketch slots on tray.bottom {
-    row_set = repeat(rect(cell - 3, gap), at: grid(center: [0, 0], count: [1, 10], step: [1, gap + 1.8]))
+    row_set = repeat(rect(cell - 3 mm, gap), at: grid(center: [0, 0], count: [1, 10], step: [1 mm, gap + 1.8 mm]))
     lines = repeat(row_set, at: grid(center: [0, 0], count: [3, 3], step: [step, step]))
-    outline = lines & shape(half - 4, slant - 5.6)
+    outline = lines & shape(half - 4 mm, slant - 5.6 mm)
   }
-  floor_slots = cut(slots, depth: 2)
-  lid_screws = hole(tray.top, at: grid(center: [0, 0], count: [2, 2], step: [step, step]), d: 2.6, depth: 12)
+  floor_slots = cut(slots, depth: 2 mm)
+  lid_screws = hole(tray.top, at: grid(center: [0, 0], count: [2, 2], step: [step, step]), d: 2.6 mm, depth: 12 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame rim = place(tray.top, at: [0, 0])
   frame print_bed = place(tray.bottom, at: [0, 0])
