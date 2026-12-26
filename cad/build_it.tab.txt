@@ -35,7 +35,7 @@
   },
   {
    "name": "Activated carbon pellets, 4 mm",
-   "note": "About 330 mL. Rinse off the dust and dry them.",
+   "note": "About 300 mL (10 fl oz). Rinse off the dust and dry them.",
    "count": 1
   },
   {
