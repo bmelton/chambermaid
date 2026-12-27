@@ -1,18 +1,30 @@
-partdown 2
+partdown 3
 part "Controller board" {
+  param board: count = 8 in 0..8 "Which board"
+  use tray = part("controller_tray.part", board: board)
   bought
-  designation "Seeed Studio XIAO ESP32C3 on a 30 x 70 mm perfboard"
-  material "FR4" (density: 0.00185 g/mm3)
-  mass 12 g
+  designation "ESP32 board that matches the tray. The program is set up for the Hosyond ESP32-S3 N16R8 and the Seeed Studio XIAO ESP32C3"
+  material "FR4" (density: 1850 kg/m3)
   color "#2f7d4f"
   // rough: the parts stand in for the real ones.
-  sketch board_plan on yz { outline = rect(30, 70, center: [15, 35]) }
-  perfboard = extrude(board_plan, 1.6)
-  sketch xiao_plan on yz(1.6) { outline = rect(17.8, 21, center: [15, 11], corner: 1.5) }
-  xiao = extrude(xiao_plan, 2.4)
-  sketch usb_plan on yz(3) { outline = rect(9, 7.4, center: [15, 4], corner: 0.5) }
-  usb = extrude(usb_plan, 4.2)
-  sketch header_plan on yz(1.6) { outline = rect(10.2, 2.6, center: [9, 60]) + rect(7.7, 2.6, center: [22, 60]) + rect(5, 4, center: [15, 45]) }
-  headers = extrude(header_plan, 8)
+  let long = tray.long
+  let wide = tray.wide
+  let rows = tray.rows
+  sketch board_plan on yz { outline = rect(wide, long, center: [0, -long / 2], corner: 1 mm) }
+  pcb = extrude(board_plan, 1.6 mm, down: true)
+  let shield_wide = [13 mm, 13 mm, 18 mm, 18 mm, 18 mm, 18 mm, 17.8 mm, 16 mm, 18 mm][board]
+  let shield_long = [12 mm, 12 mm, 25.5 mm, 25.5 mm, 25.5 mm, 25.5 mm, 21 mm, 14 mm, 25.5 mm][board]
+  let shield_end = [long - 1 mm, long - 1 mm, long + 6 mm, long, long + 6 mm, long, 21.5 mm, long, long + 6 mm][board]
+  sketch shield_plan on yz(-1.6 mm) { outline = rect(shield_wide, shield_long, center: [0, shield_long / 2 - shield_end]) }
+  shield = extrude(shield_plan, 3.1 mm, down: true)
+  // Two sockets side by side on board 8, else one in the middle
+  let usb_off = [0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 6.75 mm][board]
+  sketch usb_plan on yz(-1.6 mm - tray.usb_up) { outline = rect(9 mm, 7.4 mm, center: [usb_off, -2.3 mm], corner: 0.5 mm) + rect(9 mm, 7.4 mm, center: [-usb_off, -2.3 mm], corner: 0.5 mm) }
+  usb = extrude(usb_plan, 3.2 mm, both: true)
+  // Two rows of pins, if the board has them
+  sketch header_plan on yz { outline = rect(2.5 mm, long - 2 mm, center: [rows / 2, -long / 2]) + rect(2.5 mm, long - 2 mm, center: [-rows / 2, -long / 2]) }
+  headers = extrude(header_plan, 2.5 mm)
+  sketch pin_plan on yz(2.5 mm) { outline = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [0, -long / 2], count: [2, floor((long - 3 mm) / 2.54 mm) + 1], step: [rows, 2.54 mm])) }
+  pins_out = extrude(pin_plan, 6 mm)
   frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

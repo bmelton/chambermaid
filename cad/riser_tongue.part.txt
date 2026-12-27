@@ -1,75 +1,86 @@
-partdown 2
-part "Riser quarter with tongues" {
-  use ring = part("riser.part")
+partdown 3
+part "Riser piece with tongues" {
+  param vent: count = 0 in 0..2 "Vent at rear, left or right"
+  use ring = part("riser.part", vent: vent)
   material "PETG"
   color "#e9e2d2"
   made by print(walls: 4, infill: 15)
   or made by print(walls: 4, infill: 15), material "ASA"
-  param rear: count = 0 in 0..1 "Rear quarter"
+  param place: count = 0 in 0..2 "Front, rear or middle"
 
-  let sx = 2 * rear - 1
-  let sy = 2 * rear - 1
   let half_w = ring.width / 2
   let half_d = ring.depth / 2
   let tall = ring.height
-  // u runs along the wall away from the seam, and v inward from the outer face
-  let end_pt = formula(u, v, is: [-sx * u, sy * (half_d - v)])
-  let side_pt = formula(u, v, is: [sx * (half_w - v), -sy * u + sy * ring.stagger])
+  // Where each of this piece's two seams is, and the ways that u and v run from it.
+  // u runs along the wall into the piece with slots, and v inward from the printer's outer face.
+  let one_x = [0 mm, 0 mm, -half_w][place]
+  let one_y = [-half_d, ring.rear, ring.seam_rear][place]
+  let one_u = [[-1, 0], [-1, 0], [0, 1]][place]
+  let one_v = [[0, 1], [0, -1], [1, 0]][place]
+  let two_x = [half_w, half_w, -half_w][place]
+  let two_y = [ring.seam_front, ring.seam_rear, ring.seam_front][place]
+  let two_u = [[0, 1], [0, -1], [0, -1]][place]
+  let two_v = [[-1, 0], [-1, 0], [1, 0]][place]
+  let end_pt = formula(u, v, is: [one_x + u * one_u[0] * 1 mm + v * one_v[0] * 1 mm, one_y + u * one_u[1] * 1 mm + v * one_v[1] * 1 mm])
+  let side_pt = formula(u, v, is: [two_x + u * two_u[0] + v * two_v[0] * 1 mm, two_y + u * two_u[1] * 1 mm + v * two_v[1]])
   let both = formula(a, b, c, d, is: polygon([end_pt(a, c), end_pt(b, c), end_pt(b, d), end_pt(a, d)]) + polygon([side_pt(a, c), side_pt(b, c), side_pt(b, d), side_pt(a, d)]))
   // The T shape in plan, grown outward by e
   let end_tee = formula(e, is: polygon([end_pt(-1, 3.4 - e), end_pt(3 - e, 3.4 - e), end_pt(3.6 - e, 2.4 - e), end_pt(8 + e, 2.4 - e), end_pt(8 + e, 7 + e), end_pt(3.6 - e, 7 + e), end_pt(3 - e, 6 + e), end_pt(-1, 6 + e)]))
   let side_tee = formula(e, is: polygon([side_pt(-1, 3.4 - e), side_pt(3 - e, 3.4 - e), side_pt(3.6 - e, 2.4 - e), side_pt(8 + e, 2.4 - e), side_pt(8 + e, 7 + e), side_pt(3.6 - e, 7 + e), side_pt(3 - e, 6 + e), side_pt(-1, 6 + e)]))
 
   whole = import(ring)
-  // why: the side seams are staggered so that every quarter, with its arms, fits a 270 mm bed
-  half_x = split(by: yz, half: rear)
-  half_y = split(by: xz(-sy * ring.stagger), half: 1 - rear)
+  // One of the six pieces, short enough for a 270 mm bed
+  let from_x = [0 mm, 0 mm, -900 mm][place]
+  let from_y = [-900 mm, ring.seam_rear, ring.seam_front][place]
+  let to_y = [ring.seam_front, 900 mm, ring.seam_rear][place]
+  sketch rest_plan on xy(tall + 20 mm) { outline = rect(4000 mm, 4000 mm) - rect(900 mm, to_y - from_y, center: [from_x + 450 mm, (from_y + to_y) / 2]) }
+  rest = cut(rest_plan, depth: tall + 30 mm)
 
   // Free the arm from the wall behind it, so that it can bend along its length
-  sketch arm_room_plan on xy(14.4) { outline = both(-14, 2, 8.5, 13) }
-  arm_room = cut(arm_room_plan, depth: 20)
+  sketch arm_room_plan on xy(14.4 mm) { outline = both(-14, 2, 8.5, 19) }
+  arm_room = cut(arm_room_plan, depth: 20 mm)
   // Its ceiling slopes at 45 degrees, so it prints without supports
-  sketch end_room_low on xy(14.4) { outline = polygon([end_pt(-14, 8.5), end_pt(2, 8.5), end_pt(2, 13), end_pt(-14, 13)]) }
-  sketch end_room_high on xy(17.4) { outline = polygon([end_pt(-14, 11.5), end_pt(2, 11.5), end_pt(2, 13), end_pt(-14, 13)]) }
+  sketch end_room_low on xy(14.4 mm) { outline = polygon([end_pt(-14, 8.5), end_pt(2, 8.5), end_pt(2, 13), end_pt(-14, 13)]) }
+  sketch end_room_high on xy(17.4 mm) { outline = polygon([end_pt(-14, 11.5), end_pt(2, 11.5), end_pt(2, 13), end_pt(-14, 13)]) }
   end_ceiling = cut(loft: [end_room_low, end_room_high])
-  sketch side_room_low on xy(14.4) { outline = polygon([side_pt(-14, 8.5), side_pt(2, 8.5), side_pt(2, 13), side_pt(-14, 13)]) }
-  sketch side_room_high on xy(17.4) { outline = polygon([side_pt(-14, 11.5), side_pt(2, 11.5), side_pt(2, 13), side_pt(-14, 13)]) }
+  sketch side_room_low on xy(14.4 mm) { outline = polygon([side_pt(-14, 8.5), side_pt(2, 8.5), side_pt(2, 13), side_pt(-14, 13)]) }
+  sketch side_room_high on xy(17.4 mm) { outline = polygon([side_pt(-14, 11.5), side_pt(2, 11.5), side_pt(2, 13), side_pt(-14, 13)]) }
   side_ceiling = cut(loft: [side_room_low, side_room_high])
 
   // Tongues run from the bed up, so they print without supports
-  sketch tongue_plan on xy(0.4) {
+  sketch tongue_plan on xy(0.4 mm) {
     outline = end_tee(0) + side_tee(0)
   }
-  tongue = extrude(tongue_plan, tall - 5.2)
+  tongue = extrude(tongue_plan, tall - 5.2 mm)
   // Tapered ends: the lower one leaves room for a spread first layer, and the upper one finds the slot
   sketch end_foot on xy { outline = end_tee(-0.3) }
-  sketch end_low on xy(0.4) { outline = end_tee(0) }
+  sketch end_low on xy(0.4 mm) { outline = end_tee(0) }
   end_taper = loft([end_foot, end_low])
-  sketch end_high on xy(tall - 4.8) { outline = end_tee(0) }
-  sketch end_tip on xy(tall - 4.2) { outline = end_tee(-0.5) }
+  sketch end_high on xy(tall - 4.8 mm) { outline = end_tee(0) }
+  sketch end_tip on xy(tall - 4.2 mm) { outline = end_tee(-0.5) }
   end_lead = loft([end_high, end_tip])
   sketch side_foot on xy { outline = side_tee(-0.3) }
-  sketch side_low on xy(0.4) { outline = side_tee(0) }
+  sketch side_low on xy(0.4 mm) { outline = side_tee(0) }
   side_taper = loft([side_foot, side_low])
-  sketch side_high on xy(tall - 4.8) { outline = side_tee(0) }
-  sketch side_tip on xy(tall - 4.2) { outline = side_tee(-0.5) }
+  sketch side_high on xy(tall - 4.8 mm) { outline = side_tee(0) }
+  sketch side_tip on xy(tall - 4.2 mm) { outline = side_tee(-0.5) }
   side_lead = loft([side_high, side_tip])
 
   // A springy arm on the inside clicks into the next quarter. Pull its tip inward to let go.
   sketch arm_plan on xy { outline = both(-16, 20, 9.2, 10.8) }
-  arm = extrude(arm_plan, 14)
+  arm = extrude(arm_plan, 14 mm)
   // why: the flat underside of the catch carries the weight when the riser is lifted, so it doesn't depend on friction
-  sketch catch_plan on xy(4.5) { outline = both(10, 14, 7, 9.6) }
-  catch = extrude(catch_plan, 4.5)
-  sketch ramp_a on xy(9) { outline = polygon([end_pt(10, 7), end_pt(14, 7), end_pt(14, 9.6), end_pt(10, 9.6)]) }
-  sketch ramp_b on xy(13) { outline = polygon([end_pt(10, 9.2), end_pt(14, 9.2), end_pt(14, 9.6), end_pt(10, 9.6)]) }
+  sketch catch_plan on xy(4.5 mm) { outline = both(10, 14, 7, 9.6) }
+  catch = extrude(catch_plan, 4.5 mm)
+  sketch ramp_a on xy(9 mm) { outline = polygon([end_pt(10, 7), end_pt(14, 7), end_pt(14, 9.6), end_pt(10, 9.6)]) }
+  sketch ramp_b on xy(13 mm) { outline = polygon([end_pt(10, 9.2), end_pt(14, 9.2), end_pt(14, 9.6), end_pt(10, 9.6)]) }
   end_ramp = loft([ramp_a, ramp_b])
-  sketch ramp_c on xy(9) { outline = polygon([side_pt(10, 7), side_pt(14, 7), side_pt(14, 9.6), side_pt(10, 9.6)]) }
-  sketch ramp_d on xy(13) { outline = polygon([side_pt(10, 9.2), side_pt(14, 9.2), side_pt(14, 9.6), side_pt(10, 9.6)]) }
+  sketch ramp_c on xy(9 mm) { outline = polygon([side_pt(10, 7), side_pt(14, 7), side_pt(14, 9.6), side_pt(10, 9.6)]) }
+  sketch ramp_d on xy(13 mm) { outline = polygon([side_pt(10, 9.2), side_pt(14, 9.2), side_pt(14, 9.6), side_pt(10, 9.6)]) }
   side_ramp = loft([ramp_c, ramp_d])
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame peg_seat = place(origin: [sx * (half_w - ring.peg_side), [ring.peg_front - half_d, half_d - ring.peg_rear][rear], 5], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [sx * half_w / 2, sy * half_d / 2, 0], z: [0, 0, -1], x: [1, 0, 0])
-  frame unit_seat = place(origin: [ring.unit_x, half_d + ring.pad, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame peg_seat = place(origin: [[1, 1, -1][place] * (half_w - ring.peg_side), [ring.peg_front - half_d, half_d - ring.peg_rear, 0][place], 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [[1, 1, -1][place] * half_w / 2, [-half_d / 2, half_d / 2, 0][place], 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame unit_seat = place(origin: [ring.spot[0] + ring.pad * ring.out[0], ring.spot[1] + ring.pad * ring.out[1], 0], z: ring.out, x: ring.along)
 }

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "120 mm fan" {
   bought
   designation "Noctua NF-A12x25 5V PWM, 120 x 120 x 25 mm"
@@ -6,10 +6,10 @@ part "120 mm fan" {
   mass 200 g
   color "#a9835f"
   // rough: only the outline, holes and hub are to size.
-  sketch frame_plan on xy { outline = rect(120, 120, corner: 6) - circle(d: 114) - repeat(circle(d: 4.4), at: grid(center: [0, 0], count: [2, 2], step: [105, 105])) }
-  body = extrude(frame_plan, 25)
-  sketch strut_plan on xy(20) { outline = (circle(d: 42) + spin(stroke([[15, 0], [58, 0]], width: 4), count: 4)) }
-  struts = extrude(strut_plan, 5)
-  frame hub = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  sketch frame_plan on xy { outline = rect(120 mm, 120 mm, corner: 6 mm) - circle(d: 114 mm) - repeat(circle(d: 4.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [105 mm, 105 mm])) }
+  body = extrude(frame_plan, 25 mm)
+  sketch strut_plan on xy(20 mm) { outline = (circle(d: 42 mm) + spin(stroke([[15 mm, 0], [58 mm, 0]], width: 4 mm), count: 4)) }
+  struts = extrude(strut_plan, 5 mm)
+  frame hub = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

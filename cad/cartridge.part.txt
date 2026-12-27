@@ -1,35 +1,53 @@
-partdown 2
+partdown 3
 part "Carbon cartridge" {
   material "PETG"
   color "#d9683a"
   made by print(walls: 2, infill: 20)
   or made by print(walls: 2, infill: 20), material "ASA"
-  param size: length = 150.5 in 100..150.5 "Width"
-  param bed: length = 15 in 8..15 "Carbon depth"
-  param gap: length = 2.8 in 1.5..3.5 "Slots, smaller than the pellets"
+  param size: length = 150.5 mm in 100..150.5 mm "Width"
+  param bed: length = 15 mm in 8..15 mm "Carbon depth"
+  param gap: length = 2.8 mm in 1.5..3.5 mm "Slots, smaller than the pellets"
   let half = size / 2
-  let slant = 134
+  let slant = 134 mm
   let shape = formula(h, s, is: polygon([[h, s - h], [s - h, h], [h - s, h], [-h, s - h], [-h, h - s], [h - s, -h], [s - h, -h], [h, h - s]]))
-  let cell = (size - 4 - 3.2) / 3
-  let step = cell + 1.6
+  let cell = (size - 4 mm - 3.2 mm) / 3
+  let step = cell + 1.6 mm
+  let top = bed + 2 mm
 
+  // The lid slides in from the right, under sloped edges on the other three sides
+  // why: the slopes are at 45 degrees, so they print without supports, and a pull on the handle can't lift the lid out
+  let lid_deep = 3 mm
+  let land = 0.6 mm
+  let edge = 1.5 mm
   sketch outside on xy { outline = shape(half, slant) }
-  tray = extrude(outside, bed + 2)
+  tray = extrude(outside, top + lid_deep + land)
+  let way = formula(d, is: polygon([[-half + d, slant - 1.4142 * d - half + d], [half - d - slant + 1.4142 * d, half - d], [half + 5 mm, half - d], [half + 5 mm, d - half], [half - d - slant + 1.4142 * d, d - half], [-half + d, half - d - slant + 1.4142 * d]]))
+  sketch way_low on xy(top) { outline = way(edge) }
+  sketch way_high on xy(top + lid_deep + land) { outline = way(edge + lid_deep + land) }
+  lid_way = cut(loft: [way_low, way_high])
+
+  // The lid's screw goes into a steel nut that slides into this block from the side. No screw bites into plastic.
+  let nut_at = 69 mm
+  let block = formula(k, is: rect(14 mm, 11 mm, center: [nut_at, 0]))
   // Nine cells stop the carbon settling into one big gap at the top
-  sketch cells on tray.top {
+  sketch cells on xy(top) {
     square = repeat(rect(cell, cell), at: grid(center: [0, 0], count: [3, 3], step: [step, step]))
-    posts = repeat(circle(d: 8), at: grid(center: [0, 0], count: [2, 2], step: [step, step]))
-    outline = (square & shape(half - 2, slant - 2.8)) - posts
+    outline = (square & shape(half - 2 mm, slant - 2.8 mm)) - block(0)
   }
   pockets = cut(cells, depth: bed)
   sketch slots on tray.bottom {
-    row_set = repeat(rect(cell - 3, gap), at: grid(center: [0, 0], count: [1, 10], step: [1, gap + 1.8]))
+    row_set = repeat(rect(cell - 3 mm, gap), at: grid(center: [0, 0], count: [1, 10], step: [1 mm, gap + 1.8 mm]))
     lines = repeat(row_set, at: grid(center: [0, 0], count: [3, 3], step: [step, step]))
-    outline = lines & shape(half - 4, slant - 5.6)
+    outline = (lines & shape(half - 4 mm, slant - 5.6 mm)) - block(0)
   }
-  floor_slots = cut(slots, depth: 2)
-  lid_screws = hole(tray.top, at: grid(center: [0, 0], count: [2, 2], step: [step, step]), d: 2.6, depth: 12)
+  floor_slots = cut(slots, depth: 2 mm)
+  sketch screw_plan on xy(top) { outline = circle(d: 3.4 mm, center: [nut_at, 0]) }
+  screw_hole = cut(screw_plan, depth: 9.5 mm)
+  sketch nut_plan on xy(top - 3 mm) { outline = rect(half - nut_at + 4.2 mm, 5.6 mm, center: [(half + nut_at - 2.2 mm) / 2, 0]) }
+  nut_slot = cut(nut_plan, depth: 2.6 mm)
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame rim = place(tray.top, at: [0, 0])
+  frame rim = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seat = place(origin: [nut_at, 0, top - 3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(tray.bottom, at: [0, 0])
 }

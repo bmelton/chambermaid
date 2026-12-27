@@ -1,0 +1,52 @@
+partdown 3
+part "Hose adapter" {
+  use back = part("back.part")
+  material "PETG"
+  color "#d9683a"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "ASA"
+  // Other adapters only need this flange: its four holes match the back's mount.
+  param hose: length = 99.5 mm in 60..110 mm "Outside of the spout, to suit the hose"
+  param reach: length = 32 mm in 20..60 mm "Length of the spout"
+  param wall: length = 2.4 mm in 1.6..4 mm "Wall"
+  let thick = 5 mm
+  let base = 114 mm
+  let slope = 24 mm
+  sketch flange_plan on xy { outline = rect(back.mount_wide + 14 mm, 126 mm, corner: 8 mm) - circle(d: base) }
+  flange = extrude(flange_plan, thick)
+  // Narrows from the fan's opening to the hose
+  sketch cone_low on xy(thick - 0.5 mm) { outline = circle(d: base + 2 * wall) }
+  sketch cone_high on xy(thick + slope) { outline = circle(d: hose) }
+  cone = loft([cone_low, cone_high])
+  sketch spout_plan on xy(thick + slope - 0.1 mm) { outline = circle(d: hose) }
+  spout = extrude(spout_plan, reach)
+  // A ridge keeps the hose and its clamp from sliding off
+  let ridge_at = thick + slope + reach - 9 mm
+  sketch ridge_low on xy(ridge_at) { outline = circle(d: hose - 0.2 mm) }
+  sketch ridge_mid on xy(ridge_at + 1.5 mm) { outline = circle(d: hose + 1.8 mm) }
+  sketch ridge_high on xy(ridge_at + 5 mm) { outline = circle(d: hose - 0.2 mm) }
+  ridge_a = loft([ridge_low, ridge_mid])
+  ridge_b = loft([ridge_mid, ridge_high])
+  sketch way_low on xy(-0.1 mm) { outline = circle(d: base) }
+  sketch way_mid on xy(thick) { outline = circle(d: base) }
+  sketch way_high on xy(thick + slope) { outline = circle(d: hose - 2 * wall) }
+  way_flange = cut(loft: [way_low, way_mid])
+  way_cone = cut(loft: [way_mid, way_high])
+  sketch way_spout on xy(thick + slope + reach + 1 mm) { outline = circle(d: hose - 2 * wall) }
+  way_out = cut(way_spout, depth: reach + 1.1 mm)
+
+  // Hollows for the heads of the fan's own screws
+  sketch head_plan on flange.bottom { outline = repeat(circle(d: 11 mm), at: grid(center: [0, 0], count: [2, 2], step: [105 mm, 105 mm])) }
+  fan_heads = cut(head_plan, depth: 3.4 mm)
+  sketch hole_plan on xy(thick + 1 mm) { outline = repeat(circle(d: 3.6 mm), at: grid(center: [0, 0], count: [2, 2], step: [back.mount_wide, back.mount_tall])) }
+  holes = cut(hole_plan, depth: thick + 2 mm)
+  sketch seat_plan on xy(thick + 10 mm) { outline = repeat(circle(d: 6.6 mm), at: grid(center: [0, 0], count: [2, 2], step: [back.mount_wide, back.mount_tall])) }
+  head_seats = cut(seat_plan, depth: 11 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [back.mount_wide / 2, back.mount_tall / 2, thick - 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [-back.mount_wide / 2, back.mount_tall / 2, thick - 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_c = place(origin: [back.mount_wide / 2, -back.mount_tall / 2, thick - 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_d = place(origin: [-back.mount_wide / 2, -back.mount_tall / 2, thick - 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

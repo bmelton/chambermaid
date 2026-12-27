@@ -1,7 +1,7 @@
-partdown 2
+partdown 3
 part "Joint test, tongue" {
   // A short piece of the real joint, cut from the riser itself so that the test and the riser can't differ
-  use quarter = part("riser_tongue.part", rear: 0)
+  use quarter = part("riser_tongue.part", place: 0)
   use ring = part("riser.part")
   material "PETG"
   color "#e9e2d2"
@@ -10,13 +10,13 @@ part "Joint test, tongue" {
 
   let front = -ring.depth / 2
   whole = import(quarter)
-  sketch rest_plan on xy(ring.height + 1) {
-    outline = rect(900, 900) - rect(58, 20, center: [5.0, front + 9])
+  sketch rest_plan on xy(ring.height + 20 mm) {
+    outline = rect(900 mm, 900 mm) - rect(58 mm, 20 mm, center: [5.0 mm, front + 9 mm])
   }
-  rest = cut(rest_plan, depth: ring.height + 2)
+  rest = cut(rest_plan, depth: ring.height + 30 mm)
 
   frame base = place(origin: [0, front, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame aside_1 = place(origin: [0, front - 40, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame aside_3 = place(origin: [0, front + 40, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [5.0, front + 5.5, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame aside_1 = place(origin: [0, front - 40 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame aside_3 = place(origin: [0, front + 40 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [5.0 mm, front + 5.5 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

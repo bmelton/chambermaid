@@ -1,22 +1,62 @@
-partdown 2
+partdown 3
 part "Cartridge lid" {
   use tray = part("cartridge.part")
   material "PETG"
   color "#d9683a"
   made by print(walls: 2, infill: 20)
   or made by print(walls: 2, infill: 20), material "ASA"
+  param play: length = 0.6 mm in 0.3..0.8 mm "Slack in the slide"
   let half = tray.size / 2
-  let shape = formula(h, s, is: polygon([[h, s - h], [s - h, h], [h - s, h], [-h, s - h], [-h, h - s], [h - s, -h], [s - h, -h], [h, h - s]]))
-  sketch outside on xy { outline = shape(half, tray.slant) }
-  plate = extrude(outside, 2)
-  sketch slots on plate.top {
-    row_set = repeat(rect(tray.cell - 3, tray.gap), at: grid(center: [0, 0], count: [1, 10], step: [1, tray.gap + 1.8]))
+  let slant = tray.slant
+  let deep = tray.lid_deep
+  // Sloped on three sides to slide under the cartridge's edges. The fourth is flush with its open end.
+  let end = half - 0.2 mm
+  let cut_off = slant - 0.3 mm
+  let plan = formula(d, is: polygon([[-half + d, slant - 1.4142 * d - half + d], [half - d - slant + 1.4142 * d, half - d], [cut_off - half + d, half - d], [end, cut_off - end], [end, end - cut_off], [cut_off - half + d, d - half], [half - d - slant + 1.4142 * d, d - half], [-half + d, half - d - slant + 1.4142 * d]]))
+  sketch low on xy { outline = plan(tray.edge + play) }
+  sketch high on xy(deep) { outline = plan(tray.edge + play + deep) }
+  plate = loft([low, high])
+
+  // The open end and its two corners get the same raised frame as the cartridge has on its other sides
+  let frame_wide = 5 mm
+  let inner = formula(d, is: polygon([[-90 mm, 90 mm], [cut_off - 1.4142 * d - 90 mm, 90 mm], [end - d, cut_off - 1.4142 * d - end + d], [end - d, end - d - cut_off + 1.4142 * d], [cut_off - 1.4142 * d - 90 mm, -90 mm], [-90 mm, -90 mm]]))
+  sketch rim_plan on xy(deep - 0.5 mm) { outline = plan(tray.edge + play + deep + tray.land) - inner(frame_wide) }
+  end_frame = extrude(rim_plan, 0.5 mm + tray.land)
+
+  // Two lugs for the handle's pins
+  let pivot_up = 3.1 mm
+  let lug_in = tray.step / 2 - 3 mm
+  let lug_long = 6 mm
+  let lugs_at = lug_in + lug_long / 2
+  sketch slots on xy(deep) {
+    row_set = repeat(rect(tray.cell - 3 mm, tray.gap), at: grid(center: [0, 0], count: [1, 10], step: [1 mm, tray.gap + 1.8 mm]))
     lines = repeat(row_set, at: grid(center: [0, 0], count: [3, 3], step: [tray.step, tray.step]))
-    posts = repeat(circle(d: 8), at: grid(center: [0, 0], count: [2, 2], step: [tray.step, tray.step]))
-    outline = (lines & shape(half - 4, tray.slant - 5.6)) - posts
+    keep = rect(lug_long + 2 mm, 12 mm, center: [lugs_at, 0]) + rect(lug_long + 2 mm, 12 mm, center: [-lugs_at, 0]) + rect(16 mm, 21 mm, center: [70 mm, 0])
+    outline = (lines & plan(tray.edge + play + deep + 1.6 mm) & inner(frame_wide + 1 mm)) - keep
   }
-  lid_slots = cut(slots)
-  screws = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [tray.step, tray.step]), d: 3.4)
+  lid_slots = cut(slots, depth: deep)
+  // Ribs stop the lid bowing when the handle is pulled. They stand between the slots, and end short of the handle's bar.
+  sketch rib_plan on xy(deep - 0.5 mm) { outline = rect(4.4 mm, 118 mm, center: [lugs_at, -7 mm]) + rect(4.4 mm, 118 mm, center: [-lugs_at, -7 mm]) }
+  ribs = extrude(rib_plan, 6 mm)
+  let lug = formula(k, is: polygon([[-5 mm, deep - 0.5 mm], [5 mm, deep - 0.5 mm], [5 mm, deep + 3 mm], [2 mm, deep + 6.5 mm], [-2 mm, deep + 6.5 mm], [-5 mm, deep + 3 mm]]))
+  sketch lug_a on yz(lug_in) { outline = lug(0) }
+  lug_right = extrude(lug_a, lug_long)
+  sketch lug_b on yz(-lug_in - lug_long) { outline = lug(0) }
+  lug_left = extrude(lug_b, lug_long)
+  sketch pin_plan on yz(lug_in + lug_long + 1 mm) { outline = circle(d: 4.1 mm, center: [0, deep + pivot_up]) }
+  pin_holes = cut(pin_plan, depth: 2 * lug_in + 2 * lug_long + 2 mm)
+
+  // One screw stops the lid sliding back. A post on the box's back rests on this pad.
+  sketch pad_plan on xy(deep - 0.5 mm) { outline = rect(11.5 mm, 20 mm, center: [69.25 mm, 0]) }
+  pad = extrude(pad_plan, 0.5 mm + tray.land)
+  let head_deep = 1.8 mm
+  sketch hole_plan on xy(deep + tray.land) { outline = circle(d: 3.8 mm, center: [tray.nut_at, 0]) }
+  screw_hole = cut(hole_plan, depth: deep + 2 mm)
+  sketch head_plan on xy(deep + tray.land) { outline = circle(d: 6.4 mm, center: [tray.nut_at, 0]) }
+  head_room = cut(head_plan, depth: head_deep)
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame screw_seat = place(origin: [tray.nut_at, 0, deep + tray.land - head_deep], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 0, deep + pivot_up], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

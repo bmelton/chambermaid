@@ -1,0 +1,79 @@
+partdown 3
+part "Controller tray" {
+  // Clicks up into the bottom of the box. Print another one to change boards: the box stays the same.
+  // Drawn upside down, as it prints: the lid is on top here, and underneath in use.
+  material "PETG"
+  color "#1f8280"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "ASA"
+
+  // 0 Seeed XIAO, 1 ESP32-C3 or S3 SuperMini, 2 ESP32-DevKitC V4, 3 ESP32 DevKit V1 with 30 pins,
+  // 4 ESP32-S3-DevKitC-1, 5 ESP32-C6-DevKitC-1, 6 a XIAO on 30 x 70 mm perfboard, 7 your own sizes below,
+  // 8 Hosyond ESP32-S3 N16R8 and other ESP32-S3 copies that are 28 mm wide, with two USB-C sockets
+  // rough: from makers' drawings where there is one, else from published tables. Copies vary, so measure the board.
+  param board: count = 8 in 0..8 "Which board"
+  param own_long: length = 55 mm in 18..72 mm "Own board, length"
+  param own_wide: length = 28 mm in 16..30 mm "Own board, width"
+  param own_rows: length = 25.4 mm in 12..27.94 mm "Own board, pin row to pin row"
+  param play: length = 0.25 mm in 0.1..0.5 mm "Slack beside the board"
+
+  let long = [21.1 mm, 23.6 mm, 48.3 mm, 51.6 mm, 62.9 mm, 51.8 mm, 70 mm, own_long, 58 mm][board]
+  let wide = [17.8 mm, 18 mm, 27.94 mm, 28.3 mm, 25.4 mm, 25.4 mm, 30 mm, own_wide, 28 mm][board]
+  let rows = [15.24 mm, 15.24 mm, 25.4 mm, 25.4 mm, 22.86 mm, 22.86 mm, 12 mm, own_rows, 25.4 mm][board]
+  // The middle of the USB socket above the board, and the opening for its plug
+  let usb_up = [1.6 mm, 1.6 mm, 1.6 mm, 1.6 mm, 1.6 mm, 1.6 mm, 3.5 mm, 1.6 mm, 1.6 mm][board]
+  let usb_wide = [12.8 mm, 12.8 mm, 14 mm, 14 mm, 22 mm, 22 mm, 12.8 mm, 14 mm, 27 mm][board]
+  // why: board 8's sizes come from sellers' listings (57 x 28 mm and 58 x 28 mm), so the opening is wide enough for both plugs wherever its sockets sit
+  let pcb = 1.6 mm
+
+  // The opening in the box. The housing reads these.
+  let open_wide = 28 mm
+  let open_long = 44 mm
+  let open_x = 3.4 mm
+  let rim_deep = 16 mm
+
+  // The lid sits flush in the box's bottom, and is the face on the bed
+  sketch lid_plan on xy { outline = rect(31.6 mm, 51 mm, center: [open_x, 0], corner: 3 mm) }
+  lid = extrude(lid_plan, 3 mm)
+  soft_lid = chamfer(edges(lid.top, lid.sides), 0.6 mm)
+
+  // The board stands on its edge with its USB socket at the lid. Its pins go through the two long slots, to the right.
+  let strip = rows / 2 - 1.7 mm
+  let inner = wide / 2 + play
+  let reach = max(42 mm, long + 3.7 mm)
+  let side = 1.6 mm
+  sketch back_plan on xy { outline = rect(3 mm, 2 * strip, center: [1.5 mm, 0]) }
+  back = extrude(back_plan, reach, down: true)
+  sketch wall_plan on xy { outline = rect(6.9 mm, side, center: [-0.45 mm, inner + side / 2]) + rect(6.9 mm, side, center: [-0.45 mm, -inner - side / 2]) }
+  walls = extrude(wall_plan, reach, down: true)
+  sketch bar_plan on xy(3 mm - reach) { outline = rect(3 mm, 2 * (inner + side), center: [1.5 mm, 0]) }
+  bar = extrude(bar_plan, 3 mm, down: true)
+  // This step takes the push when the USB plug goes in
+  sketch step_plan on xy(-long - 0.6 mm) { outline = rect(3 mm, 2 * strip, center: [0.1 mm, 0]) }
+  step = extrude(step_plan, 3 mm, down: true)
+
+  // Two catches hold the board against the back
+  let hook_z = -min(long * 0.68, reach / 2)
+  let hook = formula(s, is: polygon([[-pcb - 0.3 mm, s * (inner + 0.5 mm)], [-pcb - 0.3 mm, s * (inner - 0.75 mm)], [-pcb - 0.8 mm, s * (inner - 0.75 mm)], [-3.9 mm, s * inner], [-3.9 mm, s * (inner + 0.5 mm)]]))
+  sketch hook_plan on xy(hook_z + 3 mm) { outline = hook(1) + hook(-1) }
+  hooks = extrude(hook_plan, 6 mm, down: true)
+
+  // Two springy legs click in above the box's thick rim.
+  // why: the catches are nearly flat, so pulling the USB plug out can't pull the tray out with it. The slots in the lid let a small screwdriver push each leg in.
+  let leg_y = open_long / 2 - 0.3 mm
+  let leg = formula(s, is: polygon([[s * leg_y, 0], [s * leg_y, -rim_deep - 0.3 mm], [s * (leg_y + 1.1 mm), -rim_deep - 0.5 mm], [s * (leg_y + 1.1 mm), -rim_deep - 1.3 mm], [s * leg_y, -rim_deep - 3.6 mm], [s * (leg_y - 1.2 mm), -rim_deep - 3.6 mm], [s * (leg_y - 1.2 mm), 0]]))
+  sketch leg_plan on yz(open_x - open_wide / 2 + 0.3 mm) { outline = leg(1) + leg(-1) }
+  legs = extrude(leg_plan, open_wide - 0.6 mm)
+
+  // The USB plug goes in from underneath
+  sketch usb_plan on lid.top { outline = rect(8 mm, usb_wide, center: [-pcb - usb_up + 0.2 mm, 0], corner: 1.5 mm) }
+  usb_opening = cut(usb_plan, depth: 3 mm)
+
+  let pry = 8 mm
+  sketch pry_plan on lid.top { outline = rect(pry, 1.8 mm, center: [open_x, leg_y + 1 mm]) + rect(pry, 1.8 mm, center: [open_x, -leg_y - 1 mm]) }
+  pry_slots = cut(pry_plan, depth: 3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, -0.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lid.top, at: [0, 0])
+}

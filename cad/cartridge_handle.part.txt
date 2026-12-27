@@ -1,0 +1,30 @@
+partdown 3
+part "Cartridge handle" {
+  use lid = part("cartridge_lid.part")
+  material "PETG"
+  color "#1f8280"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  // Spread the legs a little to snap its pins into the lid. It lies flat under the fan and lifts up for a pull.
+  // why: its corners lie under the fan's frame, so it can't swing up into the blades while the box is closed
+  let leg = 5 mm
+  let inside = lid.lug_in + lid.lug_long + 0.5 mm
+  let out = inside + leg
+  let far = 60 mm
+  let low = -1.5 mm
+  let high = 2.9 mm
+  sketch loop on xy(low) { outline = rect(2 * out, far, center: [0, far / 2], corner: 8 mm) - rect(2 * inside, far, center: [0, far / 2 - 6 mm], corner: 4 mm) - rect(2 * out + 2 mm, 20 mm, center: [0, 0]) }
+  bail = extrude(loop, high - low)
+  // Rounded ends clear the lid as the handle turns
+  let foot = formula(k, is: polygon([[11 mm, low], [-2.4 mm, low], [-2.7 mm, 0.9 mm], [-1.2 mm, 2.6 mm], [0, high], [11 mm, high]]))
+  sketch foot_a on yz(inside) { outline = foot(0) }
+  foot_right = extrude(foot_a, leg)
+  sketch foot_b on yz(-out) { outline = foot(0) }
+  foot_left = extrude(foot_b, leg)
+  sketch pin_a on yz(inside - 4.5 mm) { outline = circle(d: 3.6 mm) & rect(6 mm, 6 mm, center: [0, low + 3 mm]) }
+  pin_right = extrude(pin_a, 5.5 mm)
+  sketch pin_b on yz(-inside - 1 mm) { outline = circle(d: 3.6 mm) & rect(6 mm, 6 mm, center: [0, low + 3 mm]) }
+  pin_left = extrude(pin_b, 5.5 mm)
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, low], z: [0, 0, -1], x: [1, 0, 0])
+}

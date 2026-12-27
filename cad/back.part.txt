@@ -1,34 +1,70 @@
-partdown 2
+partdown 3
 part "Back with fan guard" {
   material "PETG"
   color "#1f8280"
   made by print(walls: 3, infill: 20)
   or made by print(walls: 3, infill: 20), material "ASA"
-  param thick: length = 3 in 2.4..5 "Thickness"
-  param post: length = 32.5 in 20..60 "Posts that hold the cartridge"
-  let tall = 158
+  param thick: length = 3 mm in 2.4..5 mm "Thickness"
+  param post: length = 31 mm in 20..60 mm "Posts that hold the cartridge"
+  let tall = 158 mm
   let mid = tall / 2
 
   // Drawn face down, as it prints: z runs from the outside in
-  sketch outside on xy { outline = rect(201, tall, center: [21.5, mid], corner: 10) }
+  sketch outside on xy { outline = rect(201 mm, tall, center: [21.5 mm, mid], corner: 10 mm) }
   plate = extrude(outside, thick)
-  soft_rim = chamfer(edges(plate.bottom, plate.sides), 0.8)
+  soft_rim = chamfer(edges(plate.bottom, plate.sides), 0.8 mm)
 
   // why: slots stay under 8 mm so that fingertips are kept off the blades
-  sketch guard_plan on xy(thick + 1) {
-    rings = (circle(d: 114, center: [0, mid]) - circle(d: 100, center: [0, mid])) + (circle(d: 95, center: [0, mid]) - circle(d: 81, center: [0, mid])) + (circle(d: 76, center: [0, mid]) - circle(d: 62, center: [0, mid])) + (circle(d: 57, center: [0, mid]) - circle(d: 43, center: [0, mid]))
-    spokes = move(spin(stroke([18, 0], arc([59, 0], radius: 45, way: ccw), width: 3), count: 6), by: [0, mid])
+  sketch guard_plan on xy(thick + 1 mm) {
+    rings = (circle(d: 114 mm, center: [0, mid]) - circle(d: 100 mm, center: [0, mid])) + (circle(d: 95 mm, center: [0, mid]) - circle(d: 81 mm, center: [0, mid])) + (circle(d: 76 mm, center: [0, mid]) - circle(d: 62 mm, center: [0, mid])) + (circle(d: 57 mm, center: [0, mid]) - circle(d: 43 mm, center: [0, mid]))
+    spokes = move(spin(stroke([18 mm, 0], arc([59 mm, 0], radius: 45 mm, way: ccw), width: 3 mm), count: 6), by: [0, mid])
     outline = rings - spokes
   }
-  guard = cut(guard_plan, depth: thick + 2)
+  guard = cut(guard_plan, depth: thick + 2 mm)
 
-  screws = hole(plate.bottom, at: [[-71.4, -7.6], [71.4, -7.6], [-71.4, 7.6 - tall], [71.4, 7.6 - tall], [114.4, -7.6], [114.4, 7.6 - tall]], d: 3.4)
-  fan_screws = hole(plate.bottom, at: grid(center: [0, -mid], count: [2, 2], step: [105, 105]), d: 4.6)
+  fan_screws = hole(plate.bottom, at: grid(center: [0, -mid], count: [2, 2], step: [105 mm, 105 mm]), d: 4.6 mm)
 
-  sketch post_plan on plate.top { outline = rect(7, 18, center: [-70, mid]) + rect(7, 18, center: [70, mid]) + rect(18, 7, center: [0, mid - 70]) + rect(18, 7, center: [0, mid + 70]) }
+  // Three posts, and a fourth under the screw block, press the cartridge onto its foam
+  sketch post_plan on plate.top { outline = rect(7 mm, 18 mm, center: [-70 mm, mid]) + rect(7 mm, 18 mm, center: [70 mm, mid]) + rect(18 mm, 7 mm, center: [0, mid - 70 mm]) + rect(18 mm, 6.5 mm, center: [0, mid + 69.25 mm]) }
   posts = extrude(post_plan, post)
 
-  frame screw_seats = axis(screws, at: plate.bottom)
+  // Two hooks drop into slots in the box's bottom. The back then tilts shut.
+  // why: the sloped faces print without supports. They can't ride up out of the slots, because the block at the top is against the box's top wall.
+  let hook = formula(k, is: polygon([[7 mm, thick - 0.5 mm], [3.4 mm, thick - 0.5 mm], [3.4 mm, thick + 7 mm], [0.4 mm, thick + 10 mm], [0.4 mm, thick + 12.6 mm], [7 mm, thick + 12.6 mm]]))
+  sketch hook_a on yz(-57 mm) { outline = hook(0) }
+  hook_left = extrude(hook_a, 24 mm)
+  sketch hook_b on yz(33 mm) { outline = hook(0) }
+  hook_right = extrude(hook_b, 24 mm)
+
+  // One screw comes down through the box's top wall into a steel nut in this block. The nut slides in from the side.
+  let block_top = tall - 3.3 mm
+  let screw_deep = thick + 6.5 mm
+  sketch block_plan on yz(-9 mm) { outline = polygon([[mid + 66 mm, thick - 0.5 mm], [block_top, thick - 0.5 mm], [block_top, thick + 12.5 mm], [mid + 66 mm, thick + 12.5 mm]]) }
+  screw_block = extrude(block_plan, 18 mm)
+  frame screw_top = place(origin: [0, block_top, screw_deep], z: [0, 1, 0], x: [1, 0, 0])
+  screw_hole = hole(screw_top, at: [[0, 0]], d: 3.4 mm, depth: 8.5 mm)
+  sketch nut_plan on yz(10 mm) { outline = rect(2.6 mm, 5.6 mm, center: [block_top - 4.5 mm, screw_deep]) }
+  nut_slot = cut(nut_plan, depth: 13.2 mm)
+
+  // The standard mount for add-ons, such as a hose adapter: four M3 screws from outside, 136 mm apart across and 80 mm apart up.
+  // Each goes into a steel nut that slides into its block from the side.
+  // why: the fan's own screws stay put, so an adapter can come off without loosening the fan
+  let mount_wide = 136 mm
+  let mount_tall = 80 mm
+  let mounts = grid(center: [0, mid], count: [2, 2], step: [mount_wide, mount_tall])
+  sketch mount_plan on xy(thick - 0.5 mm) { outline = repeat(rect(11 mm, 11 mm), at: mounts) }
+  mount_blocks = extrude(mount_plan, 5.1 mm)
+  sketch mount_hole_plan on xy(thick + 5 mm) { outline = repeat(circle(d: 3.4 mm), at: mounts) }
+  mount_holes = cut(mount_hole_plan, depth: thick + 6 mm)
+  sketch mount_nut_plan on xy(thick + 2.6 mm) { outline = repeat(rect(5.6 mm, 9.2 mm, center: [0, 1.4 mm]), at: mounts) }
+  mount_nuts = cut(mount_nut_plan, depth: 2.6 mm)
+  frame mount = place(origin: [0, mid, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame mount_nut_a = place(origin: [mount_wide / 2, mid - mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+  frame mount_nut_b = place(origin: [-mount_wide / 2, mid - mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+  frame mount_nut_c = place(origin: [mount_wide / 2, mid + mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+  frame mount_nut_d = place(origin: [-mount_wide / 2, mid + mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+
+  frame nut_seat = place(origin: [0, block_top - 3.2 mm, screw_deep], z: [0, 1, 0], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(plate.bottom, at: [21.5, -mid])
+  frame print_bed = place(plate.bottom, at: [21.5 mm, -mid])
 }

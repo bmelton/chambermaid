@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 assembly "Box joint test" {
   // Print these two pieces before the box, to try how it slides on and clicks
   use rail = part("box_test_rail.part")

@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Locating peg" {
   material "PETG"
   color "#d9683a"
   made by print(walls: 3, infill: 30)
   or made by print(walls: 3, infill: 30), material "ASA"
-  // rough: sized from a published U1 top hat, whose pegs are 15.2 across.
-  param d: length = 15.2 in 6..30 "Outside"
-  param height: length = 8 in 5..14 "Height"
-  sketch plan on xy { outline = circle(d: d) - circle(d: 9) }
+  // rough: sized from a published U1 top hat, whose pegs are 15.2 across. A little smaller, so all four drop in.
+  param d: length = 15 mm in 6..30 mm "Outside"
+  param height: length = 8 mm in 5..14 mm "Height"
+  sketch plan on xy { outline = circle(d: d) - circle(d: 9 mm) }
   body = extrude(plan, height)
-  ends = chamfer(edges(body.top + body.bottom, body.sides), 0.6)
+  ends = chamfer(edges(body.top + body.bottom, body.sides), 0.6 mm)
   frame top = place(body.top, at: [0, 0])
   frame print_bed = place(body.bottom, at: [0, 0])
 }
