@@ -11,6 +11,7 @@ A part that keeps these fits everyone else's parts. Changing one means a new maj
 | Riser interface: pad, two rails, port, catch and probe notch | Any riser and any box | [Sheet 2](docs/drawings/sheet-02.svg) |
 | Controller opening: 28 x 44 mm with a 32.2 x 51.6 x 3 mm recess | Any tray and the housing | [Sheet 6, D and E](docs/drawings/sheet-06.svg) |
 | Back closure: two hook slots in the bottom and one screw hole in the top wall | Any back and the housing | [Sheet 11, A, B, E and F](docs/drawings/sheet-11.svg) |
+| Add-on mount: four M3 screws, 136 mm across and 80 mm up, centered on the fan | Any back and any add-on | [Sheet 12, A, B and C](docs/drawings/sheet-12.svg) |
 
 The slack in a joint belongs to one side only. The housing carries it for the rails, and the pieces with slots carry it for the riser's seams. Don't add more on the other side.
 
@@ -46,7 +47,13 @@ Only the riser changes.
 
 ## Add a mod
 
-Put anything else, such as another fan size, a display or a different filter, in `mods/<name>/`. Include:
+Put anything else, such as another fan size, a display or a different filter, in `mods/<name>/`. If it goes on the outside of the back, use the add-on mount on [sheet 12](docs/drawings/sheet-12.svg). An add-on for it needs:
+
+- four 3.6 mm holes, with 4 mm of material under each M3 x 10 screw head
+- hollows 11 mm across and 3.4 mm deep over the fan's four screw heads, which are 105 mm apart both ways
+- an opening at least 114 mm across where it meets the back
+
+`step/add-ons/hose_adapter_4in.step` is a good one to start from. Include:
 
 - a README with what it does, the parts it replaces by item number, and the parts it adds
 - STL and STEP files

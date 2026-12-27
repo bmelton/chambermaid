@@ -1,0 +1,24 @@
+partdown 3
+assembly "Hose adapter on the back" {
+  // An optional add-on. Other adapters can use the same four screws and nuts.
+  use back = part("back.part")
+  use adapter = part("hose_adapter.part")
+  use screw_a = part("screw.part")
+  use nut_a = part("nut.part")
+  use screw_b = part("screw.part")
+  use nut_b = part("nut.part")
+  use screw_c = part("screw.part")
+  use nut_c = part("nut.part")
+  use screw_d = part("screw.part")
+  use nut_d = part("nut.part")
+  joint hold = fixed(world, back.print_bed, same_way: true)
+  joint flange = fixed(back.mount, adapter.seat, same_way: true)
+  joint in_a = fixed(adapter.screw_a, screw_a.under)
+  joint on_a = fixed(back.mount_nut_a, nut_a.top, same_way: true)
+  joint in_b = fixed(adapter.screw_b, screw_b.under)
+  joint on_b = fixed(back.mount_nut_b, nut_b.top, same_way: true)
+  joint in_c = fixed(adapter.screw_c, screw_c.under)
+  joint on_c = fixed(back.mount_nut_c, nut_c.top, same_way: true)
+  joint in_d = fixed(adapter.screw_d, screw_d.under)
+  joint on_d = fixed(back.mount_nut_d, nut_d.top, same_way: true)
+}

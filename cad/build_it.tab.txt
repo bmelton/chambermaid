@@ -123,7 +123,7 @@
   },
   {
    "title": "Slide in the two nuts",
-   "note": "One goes into the slot in the cartridge's open end. The other goes into the slot in the block at the top of the back. Push each one in until its hole lines up with the screw hole. A dab of glue on the slot's mouth keeps a loose one from falling out.",
+   "note": "One goes into the slot in the cartridge's open end. The other goes into the slot in the block at the top of the back. Push each one in until its hole lines up with the screw hole. A dab of glue on the slot's mouth keeps a loose one from falling out. If you may add a hose adapter later, slide four more nuts into the four small blocks beside the fan now. Otherwise leave them empty.",
    "moves": [
     {
      "add": "lid_nut",

@@ -9,7 +9,7 @@ Print everything in PETG or ASA, not PLA, because it sits in warm air. Use 0.2 m
 | Item | Part | Qty | File in `print/` | Walls | Infill | Filament |
 |---|---|---|---|---|---|---|
 | P1 | Housing | 1 | `box/housing` | 3 | 15 % | 316 g |
-| P2 | Back with fan guard | 1 | `box/back` | 3 | 20 % | 82 g |
+| P2 | Back with fan guard | 1 | `box/back` | 3 | 20 % | 84 g |
 | P3 | Carbon cartridge | 1 | `box/cartridge` | 2 | 20 % | 72 g |
 | P4 | Cartridge lid | 1 | `box/cartridge_lid` | 2 | 20 % | 41 g |
 | P5 | Controller tray for your board | 1 | `controller-tray/`, see below | 3 | 30 % | about 10 g |
@@ -22,7 +22,7 @@ Print everything in PETG or ASA, not PLA, because it sits in warm air. Use 0.2 m
 | R6 | Riser, rear right | 1 | `riser/rear-vent/rear_right` | 4 | 15 % | 222 g |
 | R7 | Peg | 4 | `riser/common/peg_print_4`, one peg per file, so print 4 copies | 3 | 30 % | about 1 g each |
 
-That's a little under 1.5 kg of PETG: about 525 g for the box and 925 g for the riser. The weights are estimates. R5 and R6 are for the box at the rear. For a side vent, see [the U1 page](printers/snapmaker-u1.md).
+That's a little under 1.5 kg of PETG: about 530 g for the box and 925 g for the riser. The weights are estimates. R5 and R6 are for the box at the rear. For a side vent, see [the U1 page](printers/snapmaker-u1.md).
 
 ## Bought parts
 
@@ -45,6 +45,19 @@ That's a little under 1.5 kg of PETG: about 525 g for the box and 925 g for the 
 The fan's own four screws hold it to the back. You also need heat-shrink tubing or electrical tape, and a drop of glue for each peg and nut.
 
 **Tools:** soldering iron, 2 mm hex key, small Phillips and flat screwdrivers, wire strippers, multimeter.
+
+## Optional: 4 inch hose adapter
+
+Only for venting through a hose. The adapter screws to the back's add-on mount ([sheet 12](drawings/sheet-12.svg)).
+
+| Item | Part | Qty | What it must be |
+|---|---|---|---|
+| A1 | Hose adapter, printed | 1 | `print/add-ons/hose_adapter_4in`, 3 walls, 25 % infill, 86 g |
+| A2 | M3 x 10 mm button head screw | 4 | Same as B7 |
+| A3 | M3 hex nut | 4 | Same as B6 |
+| A4 | 4 in (100 mm) vent hose | 1 | Short and straight. The spout is 99.5 mm across outside, with a ridge of about 101.3 mm. |
+| A5 | Hose clamp for 4 in hose | 1 | |
+| A6 | Foam tape | about 0.4 m | Optional thin strip round the opening |
 
 ## Controller boards
 

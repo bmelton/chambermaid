@@ -32,6 +32,7 @@ PLACES = {
     "cartridge": ("box/cartridge", FLAT, [0, 0, 0]),
     "cartridge_lid": ("box/cartridge_lid", FLAT, [0.95, 0, 0]),
     "cartridge_handle": ("box/cartridge_handle", FLAT, [0, 28.65, -1.5]),
+    "hose_adapter": ("add-ons/hose_adapter_4in", FLAT, [0, 0, 0]),
     "peg": ("riser/common/peg_print_4", FLAT, [0, 0, 0]),
     "front_left": ("riser/common/front_left", QUARTER, [-103.25, -140.75, 0]),
     "front_right": ("riser/common/front_right", QUARTER, [93.25, -130.75, 0]),
@@ -446,6 +447,9 @@ def sheet8():
         v.center_mark(q, 2)
     v.dim_h(Exact(F[-52.5, 52.5]), Exact(F[52.5, 52.5]), -24, "# fan")
     v.dim_v(Exact(F[52.5, 52.5]), Exact(F[52.5, -52.5]), 23, "# fan")
+    mount = v.circle((68, 119), 3.4)[0]
+    v.center_mark(mount, 2)
+    v.leader(mount, (8, -26), "4 holes for\nadd-ons\n(sheet 12)", start=1.7)
     v.dim_h((-122, 12), (79, 12), 17, "# overall")
     v.dim_v((-112, 158), (-112, 0), -13, "# overall")
     u = s.view(m, "top", 224, 64, 0.47, center=(21.5, 79))
@@ -462,6 +466,7 @@ def sheet8():
         "NOTES",
         "4 fan holes, dia 4.6, for the screws that come with the fan.",
         "Two hooks at the bottom, and one trapped M3 nut in the block at the top.",
+        "Four small blocks take M3 nuts for an add-on. Leave them empty without one.",
         "The guard's slots are 7 wide, to keep fingertips off the blades.",
     ])
     s.notes(150, 160, [
@@ -627,7 +632,69 @@ def sheet11():
     return s
 
 
-SHEETS = {k: v for k, v in ((i, globals().get(f"sheet{i}")) for i in range(1, 12)) if v}
+def sheet12():
+    s = Sheet(12, "add-on mount and 4 inch hose adapter (P2, A1)", "Any add-on that matches A, B and C fits the back. The mount is centered on the fan and leaves the fan's own screws alone.")
+    back, hose = part("back"), part("hose_adapter")
+    outside = ((-1, 0, 0), (0, 1, 0))
+    a = s.view(back, outside, 72, 71, 0.52, center=(-21.5, 79))
+    s.text(72, 14, "A. Mount, on the outside of the back", 3, anchor="middle", bold=True)
+    M = {(x, y): a.circle((x, 79 + y), 3.4)[0] for x in (-68, 68) for y in (-40, 40)}
+    F = {(x, y): a.circle((x, 79 + y), 4.6)[0] for x in (-52.5, 52.5) for y in (-52.5, 52.5)}
+    for q in [*M.values(), *F.values()]:
+        a.center_mark(q, 2)
+    a.dim_h(Exact(M[-68, 40]), Exact(M[68, 40]), -28, "# mount")
+    a.dim_v(Exact(M[68, 40]), Exact(M[68, -40]), 12, "# mount")
+    a.dim_v(Exact(F[-52.5, 52.5]), Exact(F[-52.5, -52.5]), -24, "# fan screws, both ways")
+    center = sum(M.values()) / 4
+    a.dim_h(Exact(center), (79, 10), 47)
+    a.dim_v(Exact(center), (70, 0), 53)
+
+    fitted = hose.copy()  # turned over, against the outside of the back
+    fitted.vertices = fitted.vertices * np.array([1, -1, -1]) + np.array([0, 79, 0])
+    bolt, trapped = screw(), nut()
+    bolt.vertices = bolt.vertices * np.array([1, -1, -1]) + np.array([68, 119, -4])
+    trapped.vertices = trapped.vertices[:, [1, 0, 2]] * np.array([1, 1, -1]) + np.array([68, 119, 3])
+    trapped.invert()
+    b = s.view([back, fitted, bolt, trapped], "right", 174, 46, 3, center=(119, 0), cut=68, window=(109, -8, 129, 9))
+    s.text(174, 14, "B. Screw and nut, cut", 3, anchor="middle", bold=True)
+    b.dim_v((123.5, -4), (123.5, 0), 26)
+    b.dim_v((123.5, 0), (123.5, 3), 26)
+    b.dim_v((124.4, 3), (124.4, 5.6), 34)
+    b.dim_h((117.2, 0), (120.8, 0), 24)
+
+    c = s.view(fitted, "right", 257, 46, 3, center=(131.5, 0), cut=52.5, window=(121, -5, 142.1, 1))
+    s.text(254, 14, "C. Hollow for a fan screw's head, cut", 3, anchor="middle", bold=True)
+    c.dim_h((126, -3.4), (137, -3.4), -20)
+    c.dim_v((126, -3.4), (126, 0), -22)
+
+    d = s.view(hose, "top", 72, 157, 0.42)
+    s.text(72, 125, "D. Adapter, from outside", 3, anchor="middle", bold=True)
+    x0, x1 = hose.bounds[:, 0]
+    y0, y1 = hose.bounds[:, 1]
+    d.dim_h(Exact((x0, y0 + 10)), Exact((x1, y0 + 10)), 9)
+    d.dim_v(Exact((x0 + 10, y1)), Exact((x0 + 10, y0)), -11)
+    e = s.view(hose, "front", 226, 122, 0.55, center=(0, 0), cut=-0.01)
+    s.text(226, 76, "E. Adapter, cut through the middle", 3, anchor="middle", bold=True)
+    e.dim_v((-49.75, 60.9), (-75, 0), -20)
+    e.dim_v((75, 5), (75, 0), 7)
+    e.dim_h((-49.75, 40), (49.75, 40), -17, "dia # spout")
+    e.dim_h((-57, 0), (57, 0), 7, "dia # opening")
+    s.notes(132, 139, [
+        "TO MAKE YOUR OWN ADD-ON",
+        "1. Match the four mount holes, and leave 4 mm of material under each screw head.",
+        "2. Leave the hollows in C over all four fan screws.",
+        "3. Keep the opening at least 114 across where it meets the back, so the guard stays clear.",
+        "4. Screws: four M3 x 10 button head. They go into M3 nuts that slide into the back's blocks.",
+        "THE HOSE ADAPTER",
+        "Fits 4 inch hose. A small ridge near the end holds the clamp.",
+        "Hose loose or tight? Change \"Outside of the spout\" in its source.",
+        "Support the hose, so that its weight doesn't hang on the box.",
+        "A long or bent hose cuts the airflow. The flow with a hose hasn't been measured.",
+    ])
+    return s
+
+
+SHEETS = {k: v for k, v in ((i, globals().get(f"sheet{i}")) for i in range(1, 13)) if v}
 
 
 def make(n):

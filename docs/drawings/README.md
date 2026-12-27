@@ -17,6 +17,7 @@ All sizes are in millimeters. The blue dimensions are measured on the files in `
 | [9](sheet-09.svg) | Carbon cartridge, lid and handle | Make another filter |
 | [10](sheet-10.svg) | Wiring and pins | Wire it, or add a board |
 | [11](sheet-11.svg) | **Closures**: hooks, trapped nuts and handle pins | Design a different back or cartridge lid |
+| [12](sheet-12.svg) | **Add-on mount** and the 4 inch hose adapter | Make something that bolts to the back |
 
 ## Redrawing them
 

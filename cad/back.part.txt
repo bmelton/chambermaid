@@ -46,6 +46,24 @@ part "Back with fan guard" {
   sketch nut_plan on yz(10 mm) { outline = rect(2.6 mm, 5.6 mm, center: [block_top - 4.5 mm, screw_deep]) }
   nut_slot = cut(nut_plan, depth: 13.2 mm)
 
+  // The standard mount for add-ons, such as a hose adapter: four M3 screws from outside, 136 mm apart across and 80 mm apart up.
+  // Each goes into a steel nut that slides into its block from the side.
+  // why: the fan's own screws stay put, so an adapter can come off without loosening the fan
+  let mount_wide = 136 mm
+  let mount_tall = 80 mm
+  let mounts = grid(center: [0, mid], count: [2, 2], step: [mount_wide, mount_tall])
+  sketch mount_plan on xy(thick - 0.5 mm) { outline = repeat(rect(11 mm, 11 mm), at: mounts) }
+  mount_blocks = extrude(mount_plan, 5.1 mm)
+  sketch mount_hole_plan on xy(thick + 5 mm) { outline = repeat(circle(d: 3.4 mm), at: mounts) }
+  mount_holes = cut(mount_hole_plan, depth: thick + 6 mm)
+  sketch mount_nut_plan on xy(thick + 2.6 mm) { outline = repeat(rect(5.6 mm, 9.2 mm, center: [0, 1.4 mm]), at: mounts) }
+  mount_nuts = cut(mount_nut_plan, depth: 2.6 mm)
+  frame mount = place(origin: [0, mid, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame mount_nut_a = place(origin: [mount_wide / 2, mid - mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+  frame mount_nut_b = place(origin: [-mount_wide / 2, mid - mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+  frame mount_nut_c = place(origin: [mount_wide / 2, mid + mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+  frame mount_nut_d = place(origin: [-mount_wide / 2, mid + mount_tall / 2, thick], z: [0, 0, -1], x: [0, 1, 0])
+
   frame nut_seat = place(origin: [0, block_top - 3.2 mm, screw_deep], z: [0, 1, 0], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.bottom, at: [21.5 mm, -mid])

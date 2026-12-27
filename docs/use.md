@@ -35,6 +35,7 @@ Plug the board into a computer and open the serial monitor at 115200 baud. It pr
 ## Limits
 
 - Carbon takes up odors and some vapors. It doesn't catch fine particles, so keep the room ventilated.
+- A [hose](assembly.md#optional-add-a-4-inch-hose) cuts the airflow, more so if it's long or bent. The flow with one hasn't been measured. Venting also draws room air into the printer, so watch the chamber temperature.
 - This is a cooling aid for PLA. It isn't a certified fume extractor or a safety device.
 - The Noctua fan is rated for air up to 60 °C.
 - Snapmaker doesn't publish how much current the U1's USB port gives, so try it with the fan at full speed before you rely on it.

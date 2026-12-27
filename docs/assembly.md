@@ -79,7 +79,7 @@ To take it apart, pull an arm's free end inward with a fingernail or small screw
 
 ## 5. Build the fan box
 
-1. **Nuts:** push one M3 nut into the slot in the cartridge's open end, and the other into the slot in the block at the top of the back. Stop when you can see through the screw hole. A dab of glue at the mouth of each slot keeps a loose nut from falling out. Keep the glue off the threads.
+1. **Nuts:** push one M3 nut into the slot in the cartridge's open end, and the other into the slot in the block at the top of the back. Stop when you can see through the screw hole. A dab of glue at the mouth of each slot keeps a loose nut from falling out. Keep the glue off the threads. If you might add a hose adapter later, slide four more nuts into the small blocks beside the fan now. Otherwise leave those empty.
 2. **Probe:** push the steel tip through the split collar until it sticks out of the front. Tighten a cable tie round the collar. Bring the cord back and up in a wide bend, and wind the spare round the post. Leave about 150 mm (6 in) free to reach out through the opening in the bottom.
 3. **Handle:** spread its legs a little and snap its pins into the two lugs on the cartridge lid. It should swing freely and lie flat.
 4. **Carbon:** rinse the dust off the pellets and dry them fully. Fill the nine cells of the cartridge, tapping it so they settle level with the top. Brush any pellets out of the grooves. Slide the lid in from the open end until it's flush, and fit one M3 x 10 screw. Tighten it gently, because it only stops the lid sliding back.
@@ -106,3 +106,16 @@ To take the tray out, unplug USB first. Push a small screwdriver into the slot a
 5. Plug the USB cable into the bottom of the box, then into the printer or a USB supply.
 
 To take the box off, lift the SAMLA away first. Then pull the arm inside the riser inward and lift the box. Always lift the whole assembly by the riser's sides, not by the box.
+
+## Optional: add a 4 inch hose
+
+The parts are under [hose adapter](BOM.md#optional-4-inch-hose-adapter) in the parts list.
+
+1. Take the box off the riser and open the back. Slide an M3 nut into each of the four small blocks beside the fan, then close the back again.
+2. Stick a thin strip of foam tape round the adapter's opening if you want a better seal. Hold the adapter against the outside of the back and fit four M3 x 10 screws gently. The fan's own screws stay where they are.
+3. Push the hose over the ridge and clamp it below the ridge.
+4. Hold the hose up with a strap or hook, so that its weight doesn't hang on the box.
+
+The adapter stands about 61 mm (2 3/8 in) out from the back, so leave room for it and for the hose to bend.
+
+If the hose is loose or tight, change "Outside of the spout" in `cad/hose_adapter.part.txt`.
