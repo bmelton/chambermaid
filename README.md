@@ -6,7 +6,7 @@ It's made so that you can swap things. Only the riser changes from printer to pr
 
 ![Exploded view of the riser and the fan box](docs/drawings/sheet-01.svg)
 
-> **Status: version 1 prototype.** The riser and an earlier fan box have been printed for a Snapmaker U1. The current housing and controller trays have only been checked in simulation. The program compiles and its fan logic passes tests on a computer, but it hasn't yet run on real hardware. Have someone qualified check the design before you use it.
+> **Status: version 1 prototype.** The riser and an earlier fan box have been printed for a Snapmaker U1. The current fan box, which closes in a new way, and its controller trays have only been checked in simulation. The program compiles and its fan logic passes tests on a computer, but it hasn't yet run on real hardware. Have someone qualified check the design before you use it.
 
 ## Build one
 

@@ -24,16 +24,6 @@
  ],
  "buy": [
   {
-   "name": "M3 heat-set inserts, 5 mm long",
-   "note": "In the box's rear edge",
-   "count": 6
-  },
-  {
-   "name": "M3 x 8 mm button head screws",
-   "note": "Close the cartridge",
-   "count": 4
-  },
-  {
    "name": "Activated carbon pellets, 4 mm",
    "note": "About 300 mL (10 fl oz). Rinse off the dust and dry them.",
    "count": 1
@@ -132,10 +122,19 @@
    ]
   },
   {
-   "title": "Melt in the six inserts",
-   "note": "They go in the box's rear edge. Keep each one flush.",
-   "show": [
-    "housing"
+   "title": "Slide in the two nuts",
+   "note": "One goes into the slot in the cartridge's open end. The other goes into the slot in the block at the top of the back. Push each one in until its hole lines up with the screw hole. A dab of glue on the slot's mouth keeps a loose one from falling out.",
+   "moves": [
+    {
+     "add": "lid_nut",
+     "on": "cartridge",
+     "from": "+x"
+    },
+    {
+     "add": "back_nut",
+     "on": "back",
+     "from": "+x"
+    }
    ]
   },
   {
@@ -157,26 +156,36 @@
    ]
   },
   {
-   "title": "Fill and close the cartridge",
-   "note": "Tap it as you fill, so each cell is packed level. Close it with four M3 x 8 screws, which cut their own thread.",
+   "title": "Fill the cartridge",
+   "note": "Snap the handle's pins into the lid first, by spreading its legs a little. Tap the cartridge as you fill it, so each cell is packed level with the top. Brush any pellets out of the grooves, then slide the lid in until its end is flush. One M3 x 10 screw stops it sliding back. Tighten it gently.",
+   "moves": [
+    {
+     "add": "handle",
+     "on": "cartridge_lid",
+     "from": "+z"
+    },
+    {
+     "add": "cartridge_lid",
+     "on": "cartridge",
+     "from": "+x"
+    },
+    {
+     "add": "lid_screw",
+     "on": "cartridge_lid",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cartridge",
+   "note": "Run foam tape round the ledge in the housing, then press the cartridge onto it with the handle hanging down. To change the carbon later, lift the handle and pull the cartridge straight out.",
    "moves": [
     {
      "add": "cartridge",
      "on": "housing",
      "from": "+y"
-    },
-    {
-     "add": "cartridge_lid",
-     "on": "cartridge",
-     "from": "+y"
     }
-   ]
-  },
-  {
-   "title": "Seal the cartridge",
-   "note": "Run foam tape round the ledge in the housing, then press the cartridge onto it.",
-   "show": [
-    "cartridge"
    ]
   },
   {
@@ -185,19 +194,19 @@
    "moves": [
     {
      "add": "fan",
-     "on": "cartridge_lid",
-     "from": "+y"
+     "on": "back",
+     "from": "-y"
     },
     {
      "add": "rotor",
      "on": "fan",
-     "from": "+y"
+     "from": "-y"
     }
    ]
   },
   {
    "title": "Close the back",
-   "note": "Six M3 x 8 screws. The four posts press the cartridge onto its foam.",
+   "note": "Hold the back tilted, with its top away from the box. Drop its two hooks into the slots in the box's bottom, then tilt the top in and press until it's flush. The foam pushes back a little. One M3 x 10 screw goes down through the top of the box into the nut. A thumbscrew of the same size works too.",
    "moves": [
     {
      "add": "back",
@@ -205,9 +214,9 @@
      "from": "+y"
     },
     {
-     "add": "screws",
-     "on": "back",
-     "from": "+y",
+     "add": "back_screw",
+     "on": "housing",
+     "from": "+z",
      "by": "screw"
     }
    ]
@@ -254,6 +263,8 @@
   "front_right",
   "rear_right",
   "middle_left",
-  "rotor"
+  "rotor",
+  "handle",
+  "back"
  ]
 }

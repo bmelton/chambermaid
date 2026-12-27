@@ -10,7 +10,7 @@ A part that keeps these fits everyone else's parts. Changing one means a new maj
 |---|---|---|
 | Riser interface: pad, two rails, port, catch and probe notch | Any riser and any box | [Sheet 2](docs/drawings/sheet-02.svg) |
 | Controller opening: 28 x 44 mm with a 32.2 x 51.6 x 3 mm recess | Any tray and the housing | [Sheet 6, D and E](docs/drawings/sheet-06.svg) |
-| Back screws: six holes | Any back and the housing | [Sheet 5, B](docs/drawings/sheet-05.svg) |
+| Back closure: two hook slots in the bottom and one screw hole in the top wall | Any back and the housing | [Sheet 11, A, B, E and F](docs/drawings/sheet-11.svg) |
 
 The slack in a joint belongs to one side only. The housing carries it for the rails, and the pieces with slots carry it for the riser's seams. Don't add more on the other side.
 

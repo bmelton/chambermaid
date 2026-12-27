@@ -30,7 +30,8 @@ PLACES = {
     "housing": ("box/housing", [[1, 0, 0], [0, 0, 1], [0, -1, 0]], [-2.5, 0, 79]),
     "back": ("box/back", FLAT, [21.5, 79, 0]),
     "cartridge": ("box/cartridge", FLAT, [0, 0, 0]),
-    "cartridge_lid": ("box/cartridge_lid", FLAT, [0, 0, 0]),
+    "cartridge_lid": ("box/cartridge_lid", FLAT, [0.95, 0, 0]),
+    "cartridge_handle": ("box/cartridge_handle", FLAT, [0, 28.65, -1.5]),
     "peg": ("riser/common/peg_print_4", FLAT, [0, 0, 0]),
     "front_left": ("riser/common/front_left", QUARTER, [-103.25, -140.75, 0]),
     "front_right": ("riser/common/front_right", QUARTER, [93.25, -130.75, 0]),
@@ -78,6 +79,27 @@ def facing_rear(m, x, y, z):
     return m
 
 
+FAN_X = -24  # the center line of the fan and cartridge, from the zero line
+
+
+def closed_back():
+    """The back in its place on the housing."""
+    m = part("back")
+    m.vertices = m.vertices @ np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]]).T + np.array([FAN_X, 80, 0])
+    return m
+
+
+def screw():
+    """M3 x 10 button head, head up, with the underside of its head at zero."""
+    return trimesh.boolean.union([trimesh.creation.cylinder(1.5, segment=[(0, 0, -10), (0, 0, 0.5)], sections=32), trimesh.creation.cylinder(2.85, segment=[(0, 0, 0), (0, 0, 1.7)], sections=32)])
+
+
+def nut():
+    """M3 hex nut, top at zero."""
+    ring = shapely.Polygon([(5.5 / 3**0.5 * np.cos(a), 5.5 / 3**0.5 * np.sin(a)) for a in np.arange(6) * np.pi / 3]).difference(shapely.Point(0, 0).buffer(1.5, 8))
+    return moved(trimesh.creation.extrude_polygon(ring, 2.4), z=-2.4)
+
+
 def mid(view, a, b):
     """Halfway between two real corners."""
     return Exact((view.snap(a) + view.snap(b)) / 2)
@@ -103,29 +125,31 @@ def sheet1():
     s.balloon(38, 151, "R7", (31, 156))
     s.text(26, 171, "Peg, 4 needed", 2.6, anchor="middle")
 
-    b = part("back")
-    b.vertices = b.vertices * np.array([1, 1, -1])  # its posts point into the box
-    b.invert()
+    b = moved(closed_back(), y=240)
     t = tray("hosyond-esp32-s3-n16r8")
     t.vertices = t.vertices @ np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]]).T + np.array([74, 40, -115])
     w = s.view([
-        part("housing"), facing_rear(part("cartridge"), -24, 120, 79), facing_rear(part("cartridge_lid"), -24, 172, 79),
-        facing_rear(fan(), -24, 215, 79), facing_rear(b, -24, 320, 158), t,
+        part("housing"), facing_rear(part("cartridge"), -24, 120, 79), facing_rear(part("cartridge_lid"), -24, 165, 79),
+        facing_rear(fan(), -24, 215, 79), b, t,
     ], side, 207, 86, 0.25, center=(0, 25), res=0.4)
     s.text(230, 16, "Fan box", 3.4, anchor="middle", bold=True)
     for n, xyz, to in [
         ("P1", (98, 40, 120), (-9, -14)), ("P5", (90, 40, -90), (-11, 4)), ("P3", (51, 130, 90), (3, 41)),
-        ("P4", (51, 173, 90), (6, 41)), ("B1", (36, 228, 60), (10, 36)), ("P2", (0, 320, 4), (5, 14)),
+        ("P4", (51, 166, 90), (6, 41)), ("B1", (36, 228, 60), (10, 36)), ("P2", (0, 320, 4), (5, 14)),
     ]:
         x, y = spot(w, *xyz)
         s.balloon(x + to[0], y + to[1], n, (x, y))
-    s.table(92, 157, [14, 52, 14, 52], [
+    s.view(facing_rear(part("cartridge_handle"), 0, 0, 0), side, 254, 153, 0.4, center=(0, -30), res=0.2)
+    s.balloon(275, 151, "P6", (265, 150))
+    s.text(254, 175, "Handle, snaps into P4", 2.6, anchor="middle")
+    s.table(92, 155, [13, 48, 15, 58], [
         ("Item", "Part", "Item", "Part"),
         ("P1", "Housing", "R1, R2", "Front left, front right"),
         ("P2", "Back with fan guard", "R3, R4", "Middle left, middle right"),
         ("P3, P4", "Carbon cartridge and its lid", "R5, R6", "Rear left, rear right"),
         ("P5", "Controller tray, one for each board type", "R7", "Peg"),
-        ("B1", "120 x 120 x 25 mm fan", "R1 to R7", "The only parts that change per printer"),
+        ("P6", "Cartridge handle", "R1 to R7", "The only parts that change per printer"),
+        ("B1", "120 x 120 x 25 mm fan", "", ""),
     ])
     return s
 
@@ -288,13 +312,13 @@ def sheet5():
     r = s.view(m, "back", 220, 101, k, center=(2.5, 0))
     s.text(220, 12, "B. Rear, with the back off", 3, anchor="middle", bold=True)
     cx = 24
-    H = {(x, z): r.circle((cx - x, z), 4)[0] for x in (-71.4, 71.4, 114.4) for z in (7.6, 150.4)}
-    for q in H.values():
-        r.center_mark(q, 2)
-    r.dim_h(Exact(H[71.4, 7.6]), Exact(H[-71.4, 7.6]), 12)
-    r.dim_h(Exact(H[114.4, 7.6]), Exact(H[71.4, 7.6]), 12)
-    r.dim_v(Exact(H[-71.4, 150.4]), Exact(H[-71.4, 7.6]), 13)
-    r.leader(H[-71.4, 150.4], (-26, 14), "6 holes, dia 4,\n7 deep")
+    bay = r.snap((cx + 76, 21), 0)[0], r.snap((cx - 76, 21), 0)[0]
+    center = sum(bay) / 2
+    r.axis_line((center, 150), (center, -15))
+    r.axis_line((0, 40), (0, -15))
+    r.dim_h(Exact((center, 0)), Exact((0, 0)), 7)
+    s.text(r.at((center, 0))[0] - 2, 112, "fan center line", 2.5, THIN, "end")
+    s.text(r.at((0, 0))[0] + 14, 112, "zero line", 2.5, THIN)
     x, y = r.at(r.circle((cx - 99, 130), 30)[0])
     s.text(x, y, "cord", 2.6, THIN, "middle")
     s.text(x, y + 3.2, "post", 2.6, THIN, "middle")
@@ -306,12 +330,15 @@ def sheet5():
     p.dim_v((-101, 77), (-101, 0), -8)
     p.dim_v((-100, 23), (-97, 0), 26)
     p.dim_h((55, 76), (95, 76), -5)
+    for x in (-81.4,):
+        p.leader(p.snap((x + 20, 63.6), 1), (6, 14), "slots for the back's\nhooks (sheet 11)")
     s.notes(160, 136, [
         "WHAT GOES WHERE",
         "The cartridge sits on a ledge 23 mm back from the front, on 3 mm foam tape.",
         "The fan hangs on the back and fills the last 25 mm.",
         "The 40 mm bay holds the controller and the probe's cord, away from the hot air.",
-        "M3 heat-set inserts go into the six rear holes, flush with the edge.",
+        "The back hooks into two slots in the bottom. One screw goes down through",
+        "    the top wall, on the fan center line. Sheet 11 has those sizes.",
         "The zero line is the one on sheet 2, so the box isn't centered on it.",
     ])
     return s
@@ -410,62 +437,73 @@ def sheet7():
 
 
 def sheet8():
-    s = Sheet(8, "back with fan guard (P2)", "Prints on its outer face, posts up, without supports.")
+    s = Sheet(8, "back with fan guard (P2)", "Prints on its outer face, posts up, without supports. Sheet 11 shows how it closes.")
     m = part("back")
-    v = s.view(m, ((-1, 0, 0), (0, 1, 0)), 85, 88, 0.68, center=(-21.5, 79))
+    v = s.view(m, ((-1, 0, 0), (0, 1, 0)), 82, 84, 0.68, center=(-21.5, 79))
     s.text(82, 14, "A. From outside", 3, anchor="middle", bold=True)
     F = {(x, y): v.circle((x, 79 + y), 4.6)[0] for x in (-52.5, 52.5) for y in (-52.5, 52.5)}
-    H = {(x, y): v.circle((-x, y), 3.4)[0] for x in (-71.4, 71.4, 114.4) for y in (7.6, 150.4)}
-    for q in [*F.values(), *H.values()]:
+    for q in F.values():
         v.center_mark(q, 2)
     v.dim_h(Exact(F[-52.5, 52.5]), Exact(F[52.5, 52.5]), -24, "# fan")
     v.dim_v(Exact(F[52.5, 52.5]), Exact(F[52.5, -52.5]), 23, "# fan")
-    v.dim_h(Exact(H[71.4, 7.6]), Exact(H[-71.4, 7.6]), 14)
-    v.dim_h(Exact(H[114.4, 7.6]), Exact(H[71.4, 7.6]), 14)
-    v.dim_v(Exact(H[-71.4, 150.4]), Exact(H[-71.4, 7.6]), 17)
-    v.dim_h((-122, 12), (79, 12), 23, "# overall")
+    v.dim_h((-122, 12), (79, 12), 17, "# overall")
     v.dim_v((-112, 158), (-112, 0), -13, "# overall")
-    c = s.view(m, "right", 232, 92, 0.6, center=(79, 0), cut=0)
-    s.text(232, 50, "B. Cut through the middle, posts up", 3, anchor="middle", bold=True)
-    c.dim_v((12.5, 35.5), (12.5, 3), 20, "# posts")
+    u = s.view(m, "top", 224, 64, 0.47, center=(21.5, 79))
+    s.text(224, 14, "B. From inside", 3, anchor="middle", bold=True)
+    u.dim_h((-57, 7), (-33, 7), 9)
+    u.dim_h((-33, 7), (33, 7), 9)
+    u.dim_h((33, 7), (57, 7), 9)
+    u.dim_h((-9, 154.7), (9, 154.7), -7, "# block")
+    c = s.view(m, "right", 222, 143, 0.6, center=(79, 0), cut=0)
+    s.text(222, 114, "C. Cut through the middle, posts up", 3, anchor="middle", bold=True)
+    c.dim_v((12.5, 34), (12.5, 3), 20, "# posts")
     c.dim_v((0.8, 3), (0.8, 0), -6)
-    s.notes(188, 118, [
+    s.notes(12, 160, [
         "NOTES",
         "4 fan holes, dia 4.6, for the screws that come with the fan.",
-        "6 holes, dia 3.4, for M3 x 8 screws into the housing's inserts.",
+        "Two hooks at the bottom, and one trapped M3 nut in the block at the top.",
         "The guard's slots are 7 wide, to keep fingertips off the blades.",
-        "The four posts press the cartridge onto its foam tape. They leave",
-        "    it 2.5 of the tape's 3 mm.",
+    ])
+    s.notes(150, 160, [
+        "",
+        "The four posts press the cartridge onto its foam tape. They leave it 2.4 of the tape's 3 mm.",
+        "The fan's frame sits on the inner side, inside the four posts.",
         "The fan blows out through the guard. Check the arrow on its frame.",
     ])
     return s
 
 
 def sheet9():
-    s = Sheet(9, "carbon cartridge and lid (P3, P4)", "Both print flat, without supports.")
-    m, lid = part("cartridge"), part("cartridge_lid")
-    v = s.view(m, "top", 72, 82, 0.68)
-    s.text(72, 13, "A. Cartridge, open side", 3, anchor="middle", bold=True)
-    v.dim_h((-75.25, 57), (75.25, 57), -22, "# across")
-    H = [v.circle((x, y), 2.6)[0] for x in (-24.88, 24.88) for y in (-24.88, 24.88)]
-    v.dim_h(Exact(H[0]), Exact(H[2]), 42)
-    v.dim_v(Exact(H[3]), Exact(H[2]), 43)
-    w = s.view(lid, "top", 214, 82, 0.68)
-    s.text(214, 13, "B. Lid", 3, anchor="middle", bold=True)
-    L = [w.circle((x, y), 3.4)[0] for x in (-24.88, 24.88) for y in (-24.88, 24.88)]
-    w.dim_h(Exact(L[0]), Exact(L[2]), 42)
-    w.dim_v(Exact(L[3]), Exact(L[2]), 43)
-    c = s.view(m, "front", 90, 172, 0.92, center=(0, 0), cut=-0.01)
-    s.text(90, 148, "C. Cartridge, cut through the middle", 3, anchor="middle", bold=True)
-    c.dim_v((-75.25, 17), (-75.25, 0), -7)
-    s.notes(186, 148, [
+    s = Sheet(9, "carbon cartridge, lid and handle (P3, P4, P6)", "All three print flat, the way they're drawn here, without supports.")
+    m, lid, bail = part("cartridge"), part("cartridge_lid"), part("cartridge_handle")
+    v = s.view(m, "top", 64, 72, 0.6)
+    s.text(64, 13, "A. Cartridge, open side", 3, anchor="middle", bold=True)
+    v.dim_h((-75.25, 57), (75.25, 57), -17, "# across, both ways")
+    s.text(121, 34, "lid slides in", 2.6, THIN, "middle")
+    s.text(121, 37.4, "from this end", 2.6, THIN, "middle")
+    w = s.view(lid, "top", 176, 72, 0.6)
+    s.text(176, 13, "B. Lid", 3, anchor="middle", bold=True)
+    w.dim_h((-73.15, 0), (75.05, 0), -51, "# long")
+    w.dim_v((57, 73.15), (57, -73.15), 18)
+    h = s.view(bail, "top", 253, 62, 0.7, center=(0, 30))
+    s.text(253, 13, "C. Handle", 3, anchor="middle", bold=True)
+    h.dim_h((-33.18, 20), (33.18, 20), -34)
+    h.dim_h((-28.18, 20), (28.18, 20), 24)
+    h.dim_v((25, 60), (30, -2.7), 12)
+    c = s.view([m, moved(lid, z=17), moved(bail, z=23.1)], "front", 88, 158, 0.92, center=(0, 0), cut=-0.01)
+    s.text(88, 126, "D. Closed cartridge, cut through the middle", 3, anchor="middle", bold=True)
+    c.dim_v((-75.25, 20.6), (-75.25, 0), -7)
+    s.notes(186, 124, [
         "NOTES",
         "Nine cells, 15 deep, keep the carbon from settling into one gap.",
         "They hold about 300 mL of 4 mm pellets.",
         "The slots are 2.8 wide, so use pellets of 3 mm or more, not granules.",
-        "Lid: 2 thick, with 4 holes, dia 3.4.",
-        "Cartridge: 4 holes, dia 2.6 and 12 deep. M3 x 8 screws cut",
-        "    their own thread in them.",
+        "The lid is 3 thick. Its edges slope at 45 degrees on three sides, and slide",
+        "    under matching edges in the cartridge.",
+        "One M3 x 10 screw and a trapped M3 nut stop it sliding back (sheet 11).",
+        "The handle's pins snap into two lugs on the lid. It hangs flat behind the",
+        "    fan's frame, which is meant to keep it away from the blades.",
+        "Keep a new handle's corners outside a 114 circle around the fan's center.",
     ])
     return s
 
@@ -526,7 +564,70 @@ def sheet10():
     return s
 
 
-SHEETS = {k: v for k, v in ((i, globals().get(f"sheet{i}")) for i in range(1, 11)) if v}
+def sheet11():
+    s = Sheet(11, "closures (P1, P2, P3, P4, P6)", "How the back and the cartridge close. Any back must match A, B, E and F to fit the housing.")
+    box, back = part("housing"), closed_back()
+    edge, bottom, top = 77, 0, 158  # the housing's rear edge, underside and top
+    a = s.view([box, back], "right", 48, 50, 3.4, center=(70, 7), cut=FAN_X + 45, window=(60, -1, 81, 16))
+    s.text(48, 14, "A. Hook in its slot, cut", 3, anchor="middle", bold=True)
+    a.dim_h((70, 3.4), (edge, bottom), 17)
+    a.dim_h((67, 0.4), (edge, bottom), 13)
+    a.dim_h((64.4, 0.4), (edge, bottom), 19)
+    a.dim_v((edge, 3.4), (edge, bottom), 16)
+    a.dim_v((edge, 7), (edge, bottom), 23)
+
+    b = s.view([box, back, moved(screw(), FAN_X, 70.5, top), moved(nut(), FAN_X, 70.5, 151.5)], "right", 142, 61, 3.4, center=(70, 151), cut=FAN_X, window=(60, 143, 81, 161))
+    s.text(142, 14, "B. Screw and nut at the top, cut", 3, anchor="middle", bold=True)
+    b.dim_h((68.7, top), (72.3, top), -10)
+    b.dim_h(mid(b, (68.7, top), (72.3, top)), (edge, top), -16)
+    b.dim_v((edge, top), (edge, 154.7), 17)
+    b.dim_v((73.3, 151.5), (73.3, 148.9), 30)
+    b.dim_v((68.8, 154.7), (68.8, 146.2), -38)
+
+    lid, bail = moved(part("cartridge_lid"), z=17), moved(part("cartridge_handle"), z=23.1)
+    c = s.view([part("cartridge"), lid, moved(screw(), 69, 0, 18.8), moved(nut(), 69, 0, 14)], "front", 238, 56, 3, center=(66, 11), cut=-0.01, window=(54, -1, 77, 23))
+    s.text(238, 14, "C. Screw and nut in the cartridge, cut", 3, anchor="middle", bold=True)
+    c.dim_h(mid(c, (67.3, 7.5), (70.7, 7.5)), (75.25, 0), 28)
+    c.dim_v((75.25, 14), (75.25, 11.4), 7)
+    c.dim_v((67.3, 17), (67.3, 7.5), -24)
+    c.dim_v((62, 17), (62, 2), -14)
+
+    d = s.view([part("cartridge"), lid, bail], "right", 228, 128, 3, center=(2, 21), cut=25, window=(-10, 13, 14, 28))
+    s.text(238, 103, "D. Handle pin in the lid, cut", 3, anchor="middle", bold=True)
+    for mesh, size, name, to in ((lid, 4.1, "hole", (30, -6)), (bail, 3.6, "pin", (30, 4))):
+        alone = Sheet(0, "", "").view(mesh, "right", 0, 0, 3, cut=25)  # they're too close together to measure in one view
+        center, dia = alone.circle((0, 23.1), size)
+        d.leader(center, to, f"{name}, dia {dia:.1f}", start=dia / 2)
+
+    e = s.view(box, "bottom", 88, 118, 0.72, center=(-2.5, -64), window=(-104, -78, 99, -50))
+    s.text(88, 103, "E. The box's rear edge, from below", 3, anchor="middle", bold=True)
+    slots = [e.snap((FAN_X + x, -63.6), 0) for x in (-57.4, -32.6, 32.6, 57.4)]
+    for p, q in zip(slots, slots[1:]):
+        e.dim_h(Exact(p), Exact(q), 17)
+    e.dim_v((FAN_X - 57.4, -63.6), (-103, -77), -20)
+    e.dim_v((FAN_X + 32.6, -63.6), (FAN_X + 32.6, -66.9), -8)
+
+    f = s.view(box, "top", 88, 166, 0.72, center=(-2.5, 64), window=(-104, 50, 99, 78))
+    s.text(88, 145, "F. The box's rear edge, from above", 3, anchor="middle", bold=True)
+    h = f.hole((FAN_X, 70.5), 3.6, (-14, 9), "dia #")
+    f.axis_line((0, 78), (0, 50))
+    x, y = f.at((0, 50))
+    s.text(x, y + 3, "zero line", 2.5, THIN, "middle")
+    f.dim_h(h, Exact((0, h.p[1])), 9)
+    f.dim_v(h, (98, 77), 92)
+    s.notes(186, 159, [
+        "FIT",
+        "Screws: M3 x 10 button head. Nuts: M3 hex, 5.5 across, 2.4 thick.",
+        "The nuts slide in from the side, so no screw threads into plastic.",
+        "The slots in E are centered on the fan's center line, 45 either side.",
+        "To close the back, tilt its top away about 15 degrees, drop both hooks",
+        "    in, then tilt it shut. Tighten both screws gently.",
+        "Lid tight in its grooves? Raise \"Slack in the slide\" (0.6) in its source.",
+    ])
+    return s
+
+
+SHEETS = {k: v for k, v in ((i, globals().get(f"sheet{i}")) for i in range(1, 12)) if v}
 
 
 def make(n):

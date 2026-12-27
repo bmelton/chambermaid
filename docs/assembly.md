@@ -79,12 +79,15 @@ To take it apart, pull an arm's free end inward with a fingernail or small screw
 
 ## 5. Build the fan box
 
-1. **Inserts:** melt the six inserts into the holes in the housing's rear edge, flush with the surface.
+1. **Nuts:** push one M3 nut into the slot in the cartridge's open end, and the other into the slot in the block at the top of the back. Stop when you can see through the screw hole. A dab of glue at the mouth of each slot keeps a loose nut from falling out. Keep the glue off the threads.
 2. **Probe:** push the steel tip through the split collar until it sticks out of the front. Tighten a cable tie round the collar. Bring the cord back and up in a wide bend, and wind the spare round the post. Leave about 150 mm (6 in) free to reach out through the opening in the bottom.
-3. **Carbon:** rinse the dust off the pellets and dry them fully. Fill the nine cells of the cartridge, tapping it so they settle level. Close the lid with four M3 x 8 screws, which cut their own thread. Stop when they're snug.
-4. **Seal:** run foam tape round the ledge inside the housing. Press the cartridge onto it, lid toward you.
-5. **Fan:** screw it to the back's inner side, with the arrow on its frame pointing out through the guard. Lead its cable through the notch into the narrow bay, with about 150 mm free to reach out of the bottom.
-6. **Back:** close it with six M3 x 8 screws. Its four posts press the cartridge onto the foam. Check that no wire is trapped.
+3. **Handle:** spread its legs a little and snap its pins into the two lugs on the cartridge lid. It should swing freely and lie flat.
+4. **Carbon:** rinse the dust off the pellets and dry them fully. Fill the nine cells of the cartridge, tapping it so they settle level with the top. Brush any pellets out of the grooves. Slide the lid in from the open end until it's flush, and fit one M3 x 10 screw. Tighten it gently, because it only stops the lid sliding back.
+5. **Seal:** run foam tape round the ledge inside the housing. Press the cartridge onto it, lid toward you, with the handle hanging down.
+6. **Fan:** screw it to the back's inner side, with the arrow on its frame pointing out through the guard. Lead its cable through the notch into the narrow bay, with about 150 mm free to reach out of the bottom.
+7. **Back:** check that the handle lies flat. Tilt the back's top away from the box by about 15 degrees and drop its two hooks into the slots in the box's bottom. Tilt the top in and press until it's flush. The foam pushes back a little. Fit the other M3 x 10 screw down through the top of the box, and tighten it gently. Check that no wire is trapped.
+
+If the lid is tight in its grooves, raise "Slack in the slide" in `cad/cartridge_lid.part.txt`. It's 0.6 mm now. [Sheet 11](drawings/sheet-11.svg) shows both closures in section.
 
 ## 6. Fit the board
 

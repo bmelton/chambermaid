@@ -5,7 +5,7 @@ part "Back with fan guard" {
   made by print(walls: 3, infill: 20)
   or made by print(walls: 3, infill: 20), material "ASA"
   param thick: length = 3 mm in 2.4..5 mm "Thickness"
-  param post: length = 32.5 mm in 20..60 mm "Posts that hold the cartridge"
+  param post: length = 31 mm in 20..60 mm "Posts that hold the cartridge"
   let tall = 158 mm
   let mid = tall / 2
 
@@ -22,13 +22,31 @@ part "Back with fan guard" {
   }
   guard = cut(guard_plan, depth: thick + 2 mm)
 
-  screws = hole(plate.bottom, at: [[-71.4 mm, -7.6 mm], [71.4 mm, -7.6 mm], [-71.4 mm, 7.6 mm - tall], [71.4 mm, 7.6 mm - tall], [114.4 mm, -7.6 mm], [114.4 mm, 7.6 mm - tall]], d: 3.4 mm)
   fan_screws = hole(plate.bottom, at: grid(center: [0, -mid], count: [2, 2], step: [105 mm, 105 mm]), d: 4.6 mm)
 
-  sketch post_plan on plate.top { outline = rect(7 mm, 18 mm, center: [-70 mm, mid]) + rect(7 mm, 18 mm, center: [70 mm, mid]) + rect(18 mm, 7 mm, center: [0, mid - 70 mm]) + rect(18 mm, 7 mm, center: [0, mid + 70 mm]) }
+  // Three posts, and a fourth under the screw block, press the cartridge onto its foam
+  sketch post_plan on plate.top { outline = rect(7 mm, 18 mm, center: [-70 mm, mid]) + rect(7 mm, 18 mm, center: [70 mm, mid]) + rect(18 mm, 7 mm, center: [0, mid - 70 mm]) + rect(18 mm, 6.5 mm, center: [0, mid + 69.25 mm]) }
   posts = extrude(post_plan, post)
 
-  frame screw_seats = axis(screws, at: plate.bottom)
+  // Two hooks drop into slots in the box's bottom. The back then tilts shut.
+  // why: the sloped faces print without supports. They can't ride up out of the slots, because the block at the top is against the box's top wall.
+  let hook = formula(k, is: polygon([[7 mm, thick - 0.5 mm], [3.4 mm, thick - 0.5 mm], [3.4 mm, thick + 7 mm], [0.4 mm, thick + 10 mm], [0.4 mm, thick + 12.6 mm], [7 mm, thick + 12.6 mm]]))
+  sketch hook_a on yz(-57 mm) { outline = hook(0) }
+  hook_left = extrude(hook_a, 24 mm)
+  sketch hook_b on yz(33 mm) { outline = hook(0) }
+  hook_right = extrude(hook_b, 24 mm)
+
+  // One screw comes down through the box's top wall into a steel nut in this block. The nut slides in from the side.
+  let block_top = tall - 3.3 mm
+  let screw_deep = thick + 6.5 mm
+  sketch block_plan on yz(-9 mm) { outline = polygon([[mid + 66 mm, thick - 0.5 mm], [block_top, thick - 0.5 mm], [block_top, thick + 12.5 mm], [mid + 66 mm, thick + 12.5 mm]]) }
+  screw_block = extrude(block_plan, 18 mm)
+  frame screw_top = place(origin: [0, block_top, screw_deep], z: [0, 1, 0], x: [1, 0, 0])
+  screw_hole = hole(screw_top, at: [[0, 0]], d: 3.4 mm, depth: 8.5 mm)
+  sketch nut_plan on yz(10 mm) { outline = rect(2.6 mm, 5.6 mm, center: [block_top - 4.5 mm, screw_deep]) }
+  nut_slot = cut(nut_plan, depth: 13.2 mm)
+
+  frame nut_seat = place(origin: [0, block_top - 3.2 mm, screw_deep], z: [0, 1, 0], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.bottom, at: [21.5 mm, -mid])
 }

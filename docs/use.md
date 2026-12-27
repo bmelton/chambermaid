@@ -29,7 +29,7 @@ Plug the board into a computer and open the serial monitor at 115200 baud. It pr
 ## Looking after it
 
 - Replace the carbon when you start to smell the filament again. How long it lasts hasn't been measured.
-- To reach the cartridge, unplug USB, take the box off the riser as in [step 7](assembly.md#7-mount-it), and remove the six screws in the back.
+- To change the carbon, unplug USB and take the box off the riser as in [step 7](assembly.md#7-mount-it). Remove the screw in the top of the box, tilt the back's top away and lift its hooks out. Then lift the handle and pull the cartridge straight out. One screw frees its lid, which slides off. The [assembly guide](assembly.md#5-build-the-fan-box) covers filling and closing.
 - Brush dust off the guard and the fan.
 
 ## Limits

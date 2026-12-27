@@ -98,7 +98,14 @@ part "Fan and carbon housing" {
   post_cap = extrude(post_cap_plan, 1.5 mm, down: true)
 
   frame rear_face = place(origin: [cx, depth, 0], z: [0, 1, 0], x: [1, 0, 0])
-  lid_inserts = hole(rear_face, at: [[-71.4 mm, -7.6 mm], [71.4 mm, -7.6 mm], [-71.4 mm, 7.6 mm - tall], [71.4 mm, 7.6 mm - tall], [114.4 mm, -7.6 mm], [114.4 mm, 7.6 mm - tall]], d: 4 mm, depth: 7 mm)
+  // Slots in the bottom for the back's two hooks, and one screw hole in the top wall
+  sketch hook_plan on yz(cx - 32.6 mm) { outline = polygon([[depth - 6.6 mm, 3.5 mm], [depth - 10.6 mm, -0.5 mm], [depth - 13.4 mm, -0.5 mm], [depth - 13.4 mm, 3.5 mm]]) }
+  hook_slot_a = cut(hook_plan, depth: 24.8 mm)
+  sketch hook_plan_b on yz(cx + 57.4 mm) { outline = polygon([[depth - 6.6 mm, 3.5 mm], [depth - 10.6 mm, -0.5 mm], [depth - 13.4 mm, -0.5 mm], [depth - 13.4 mm, 3.5 mm]]) }
+  hook_slot_b = cut(hook_plan_b, depth: 24.8 mm)
+  frame back_screw_seat = place(origin: [cx, depth - 6.5 mm, tall], z: [0, 0, 1], x: [1, 0, 0])
+  back_screw_hole = hole(back_screw_seat, at: [[0, 0]], d: 3.6 mm, depth: 5 mm)
+
 
   frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame filter_seat = place(origin: [cx, 25 mm, mid], z: [0, 1, 0], x: [1, 0, 0])

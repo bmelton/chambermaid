@@ -447,7 +447,7 @@
 <path d="M223.80 19.20L221.90 19.65L221.90 18.75Z" fill="#0b5cad" stroke="#0b5cad" stroke-width="0.05"/>
 <text x="219.90" y="18.30" font-size="2.6" fill="#fff" stroke="#fff" stroke-width="0.9" text-anchor="middle">2.6</text>
 <text x="219.90" y="18.30" font-size="2.6" fill="#0b5cad" text-anchor="middle">2.6</text>
-<path d="M24.00 170.00L72.00 170.00L72.00 95.00L71.98 94.72L71.92 94.45L71.83 94.19L71.70 93.94L71.53 93.71L71.34 93.51L71.12 93.34L70.88 93.20L70.62 93.10L70.35 93.03L70.07 93.00L26.17 93.00" fill="none" stroke="#16202a" stroke-width="0.25"/>
+<path d="M26.17 93.00L70.07 93.00L70.35 93.03L70.62 93.10L70.88 93.20L71.12 93.34L71.34 93.51L71.53 93.71L71.70 93.94L71.83 94.19L71.92 94.45L71.98 94.72L72.00 95.00L72.00 170.00L24.00 170.00" fill="none" stroke="#16202a" stroke-width="0.25"/>
 <path d="M24.00 99.10L26.90 99.10" fill="none" stroke="#16202a" stroke-width="0.25"/>
 <path d="M24.00 93.00L25.60 93.00" fill="none" stroke="#16202a" stroke-width="0.25"/>
 <path d="M25.69 94.52L25.10 94.52" fill="none" stroke="#16202a" stroke-width="0.25"/>
@@ -665,17 +665,20 @@
 <path d="M94.00 135.00L94.00 138.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M100.20 147.00L147.80 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M100.20 147.00L100.20 143.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
-<path d="M100.20 147.00L98.20 147.00L98.20 150.00L149.80 150.00L149.80 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M100.20 147.00L98.20 147.00L98.20 150.00L149.80 150.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M100.29 143.00L100.20 143.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M102.00 131.00L102.00 134.00L100.20 134.00L100.20 143.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M102.00 131.00L146.00 131.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M153.00 131.00L146.00 131.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M146.00 131.00L146.00 134.00L147.80 134.00L147.80 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M149.80 147.00L147.80 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M149.80 150.00L150.90 150.00L153.90 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M149.80 150.00L149.80 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M153.00 147.00L149.80 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
-<path d="M156.00 147.00L153.00 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M153.90 147.00L153.00 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M153.00 131.00L153.00 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M153.10 131.00L153.00 131.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M156.00 147.00L153.90 147.00" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M154.07 150.00L156.00 148.07" fill="none" stroke="#8a96a3" stroke-width="0.1"/>
 <path d="M151.81 150.00L154.81 147.00" fill="none" stroke="#8a96a3" stroke-width="0.1"/>
 <path d="M149.80 149.74L153.00 146.54" fill="none" stroke="#8a96a3" stroke-width="0.1"/>
@@ -780,7 +783,7 @@
 <path d="M196.90 151.70L196.39 151.70" fill="none" stroke="#16202a" stroke-width="0.25"/>
 <path d="M196.39 151.70L196.39 114.30" fill="none" stroke="#16202a" stroke-width="0.25"/>
 <path d="M196.90 114.30L196.90 151.70" fill="none" stroke="#16202a" stroke-width="0.25"/>
-<path d="M202.00 151.70L202.00 114.30" fill="none" stroke="#16202a" stroke-width="0.25"/>
+<path d="M202.00 114.30L202.00 151.70" fill="none" stroke="#16202a" stroke-width="0.25"/>
 <text x="185.00" y="104.00" font-size="3" fill="#16202a" text-anchor="middle" font-weight="bold">F. Probe collar</text>
 <path d="M174.45 133.00L195.55 133.00" fill="none" stroke="#5d6975" stroke-width="0.13" stroke-dasharray="2 .6 .5 .6"/>
 <path d="M185.00 122.45L185.00 143.55" fill="none" stroke="#5d6975" stroke-width="0.13" stroke-dasharray="2 .6 .5 .6"/>
@@ -794,7 +797,10 @@
 <circle cx="184.34" cy="138.31" r="0.5" fill="#0b5cad"/>
 <text x="179.20" y="157.90" font-size="2.6" fill="#fff" stroke="#fff" stroke-width="0.9" text-anchor="end">bore, dia 6.3</text>
 <text x="179.20" y="157.90" font-size="2.6" fill="#0b5cad" text-anchor="end">bore, dia 6.3</text>
-<path d="M212.70 178.00L212.70 132.10L279.30 132.10" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M212.70 178.00L212.70 132.10L271.84 132.10" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M275.06 132.10L271.84 132.10" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M271.84 132.10L271.84 129.40L275.06 129.40L275.06 132.10" fill="none" stroke="#16202a" stroke-width="0.18"/>
+<path d="M279.30 132.10L275.06 132.10" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M279.30 178.00L279.30 132.10" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M279.30 132.10L279.30 129.40" fill="none" stroke="#16202a" stroke-width="0.18"/>
 <path d="M256.71 168.10L256.71 141.10L258.06 141.10L258.06 168.10L256.71 168.10" fill="none" stroke="#16202a" stroke-width="0.18"/>

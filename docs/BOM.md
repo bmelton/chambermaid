@@ -8,11 +8,12 @@ Print everything in PETG or ASA, not PLA, because it sits in warm air. Use 0.2 m
 
 | Item | Part | Qty | File in `print/` | Walls | Infill | Filament |
 |---|---|---|---|---|---|---|
-| P1 | Housing | 1 | `box/housing` | 3 | 15 % | 317 g |
-| P2 | Back with fan guard | 1 | `box/back` | 3 | 20 % | 80 g |
-| P3 | Carbon cartridge | 1 | `box/cartridge` | 2 | 20 % | 67 g |
-| P4 | Cartridge lid | 1 | `box/cartridge_lid` | 2 | 20 % | 28 g |
+| P1 | Housing | 1 | `box/housing` | 3 | 15 % | 316 g |
+| P2 | Back with fan guard | 1 | `box/back` | 3 | 20 % | 82 g |
+| P3 | Carbon cartridge | 1 | `box/cartridge` | 2 | 20 % | 72 g |
+| P4 | Cartridge lid | 1 | `box/cartridge_lid` | 2 | 20 % | 41 g |
 | P5 | Controller tray for your board | 1 | `controller-tray/`, see below | 3 | 30 % | about 10 g |
+| P6 | Cartridge handle | 1 | `box/cartridge_handle` | 4 | 40 % | 5 g |
 | R1 | Riser, front left | 1 | `riser/common/front_left` | 4 | 15 % | 181 g |
 | R2 | Riser, front right | 1 | `riser/common/front_right` | 4 | 15 % | 187 g |
 | R3 | Riser, middle left | 1 | `riser/common/middle_left` | 4 | 15 % | 60 g |
@@ -21,7 +22,7 @@ Print everything in PETG or ASA, not PLA, because it sits in warm air. Use 0.2 m
 | R6 | Riser, rear right | 1 | `riser/rear-vent/rear_right` | 4 | 15 % | 222 g |
 | R7 | Peg | 4 | `riser/common/peg_print_4`, one peg per file, so print 4 copies | 3 | 30 % | about 1 g each |
 
-That's about 1.4 kg of PETG: 0.5 kg for the box and 0.9 kg for the riser. The weights are estimates. R5 and R6 are for the box at the rear. For a side vent, see [the U1 page](printers/snapmaker-u1.md).
+That's a little under 1.5 kg of PETG: about 525 g for the box and 925 g for the riser. The weights are estimates. R5 and R6 are for the box at the rear. For a side vent, see [the U1 page](printers/snapmaker-u1.md).
 
 ## Bought parts
 
@@ -32,8 +33,8 @@ That's about 1.4 kg of PETG: 0.5 kg for the box and 0.9 kg for the riser. The we
 | B3 | DS18B20 temperature probe | 1 | Waterproof type: steel tip 6 mm across and about 30 mm long, three wires, 1 m cable |
 | B4 | 4.7 kΩ resistor | 1 | Often supplied with the probe |
 | B5 | 1 kΩ resistor | 1 | |
-| B6 | M3 heat-set insert | 6 | 5 mm long, for a 4 mm hole |
-| B7 | M3 x 8 mm button head screw | 10 | 6 for the back, 4 for the cartridge |
+| B6 | M3 hex nut | 2 | Ordinary type, 5.5 mm across and 2.4 mm thick. Lock nuts are too thick for the slots. |
+| B7 | M3 x 10 mm button head screw | 2 | 1 for the back, 1 for the cartridge lid. An M3 x 10 thumbscrew also works on the back, but not on the lid. |
 | B8 | Activated carbon pellets | about 300 mL | 4 mm pellets. Anything under 3 mm falls through the slots. |
 | B9 | Foam tape | about 2.6 m | 5 mm wide, 3 mm thick: 0.6 m for the cartridge, the rest under the SAMLA's rim |
 | B10 | Female jumper wires, 2.54 mm | 8 | Or solder the wires straight to the board |
@@ -41,9 +42,9 @@ That's about 1.4 kg of PETG: 0.5 kg for the box and 0.9 kg for the riser. The we
 | B12 | USB cable | 1 | USB-A to the board's socket, long enough to reach the printer's port. An inline switch saves unplugging it for ABS. |
 | B13 | IKEA SAMLA box, 45 L (12 gallon) | 1 | The top hat, used upside down. The [listing](https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s69440761/) includes a lid, which you don't need. |
 
-The fan's own four screws hold it to the back. You also need heat-shrink tubing or electrical tape, and a drop of glue for each peg.
+The fan's own four screws hold it to the back. You also need heat-shrink tubing or electrical tape, and a drop of glue for each peg and nut.
 
-**Tools:** soldering iron, 2 mm and 2.5 mm hex keys, small Phillips and flat screwdrivers, wire strippers, multimeter.
+**Tools:** soldering iron, 2 mm hex key, small Phillips and flat screwdrivers, wire strippers, multimeter.
 
 ## Controller boards
 

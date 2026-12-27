@@ -1,0 +1,10 @@
+partdown 3
+part "Trapped nut" {
+  bought
+  designation "M3 hex nut, 5.5 mm across, 2.4 mm thick"
+  material "304 stainless"
+  color "#a7adb3"
+  sketch plan on xy { outline = ngon(6, across: 5.5 mm) - circle(d: 3 mm) }
+  nut = extrude(plan, 2.4 mm)
+  frame top = place(origin: [0, 0, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
