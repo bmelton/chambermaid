@@ -11,7 +11,7 @@ Print everything in PETG or ASA, not PLA, because it sits in warm air. Use 0.2 m
 | P1 | Housing | 1 | `box/housing` | 3 | 15 % | 316 g |
 | P2 | Back with fan guard | 1 | `box/back` | 3 | 20 % | 84 g |
 | P3 | Carbon cartridge | 1 | `box/cartridge` | 2 | 20 % | 72 g |
-| P4 | Cartridge lid | 1 | `box/cartridge_lid` | 2 | 20 % | 41 g |
+| P4 | Cartridge lid | 1 | `box/cartridge_lid` | 2 | 20 % | 42 g |
 | P5 | Controller tray for your board | 1 | `controller-tray/`, see below | 3 | 30 % | about 10 g |
 | P6 | Cartridge handle | 1 | `box/cartridge_handle` | 4 | 40 % | 5 g |
 | R1 | Riser, front left | 1 | `riser/common/front_left` | 4 | 15 % | 181 g |

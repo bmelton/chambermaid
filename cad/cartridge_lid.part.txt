@@ -17,6 +17,12 @@ part "Cartridge lid" {
   sketch high on xy(deep) { outline = plan(tray.edge + play + deep) }
   plate = loft([low, high])
 
+  // The open end and its two corners get the same raised frame as the cartridge has on its other sides
+  let frame_wide = 5 mm
+  let inner = formula(d, is: polygon([[-90 mm, 90 mm], [cut_off - 1.4142 * d - 90 mm, 90 mm], [end - d, cut_off - 1.4142 * d - end + d], [end - d, end - d - cut_off + 1.4142 * d], [cut_off - 1.4142 * d - 90 mm, -90 mm], [-90 mm, -90 mm]]))
+  sketch rim_plan on xy(deep - 0.5 mm) { outline = plan(tray.edge + play + deep + tray.land) - inner(frame_wide) }
+  end_frame = extrude(rim_plan, 0.5 mm + tray.land)
+
   // Two lugs for the handle's pins
   let pivot_up = 3.1 mm
   let lug_in = tray.step / 2 - 3 mm
@@ -26,7 +32,7 @@ part "Cartridge lid" {
     row_set = repeat(rect(tray.cell - 3 mm, tray.gap), at: grid(center: [0, 0], count: [1, 10], step: [1 mm, tray.gap + 1.8 mm]))
     lines = repeat(row_set, at: grid(center: [0, 0], count: [3, 3], step: [tray.step, tray.step]))
     keep = rect(lug_long + 2 mm, 12 mm, center: [lugs_at, 0]) + rect(lug_long + 2 mm, 12 mm, center: [-lugs_at, 0]) + rect(16 mm, 21 mm, center: [70 mm, 0])
-    outline = (lines & plan(tray.edge + play + deep + 1.6 mm)) - keep
+    outline = (lines & plan(tray.edge + play + deep + 1.6 mm) & inner(frame_wide + 1 mm)) - keep
   }
   lid_slots = cut(slots, depth: deep)
   // Ribs stop the lid bowing when the handle is pulled. They stand between the slots, and end short of the handle's bar.
